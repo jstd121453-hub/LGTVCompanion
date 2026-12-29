@@ -32,7 +32,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		std::wstring config = tools::widen(state.prefs.data_path_) + CONFIG_FILE;
 		if (GetFileAttributes(config.c_str()) == INVALID_FILE_ATTRIBUTES)
 		{
-			co_await dialogs::MessageAsync(XamlRoot(), L"Back up", L"There is no saved configuration yet. Apply your changes first.");
+			co_await dialogs::MessageAsync(XamlRoot(), L"备份", L"尚无已保存的配置，请先应用更改。");
 			co_return;
 		}
 		// the file dialog is modal: open it after the click has returned
@@ -42,13 +42,13 @@ namespace winrt::LGTVCompanionUI::implementation
 			co_return;
 		if (!CopyFile(config.c_str(), target.c_str(), FALSE))
 		{
-			co_await dialogs::MessageAsync(XamlRoot(), L"Back up", hstring(L"The configuration could not be saved to " + target + L"."));
+			co_await dialogs::MessageAsync(XamlRoot(), L"备份", hstring(L"无法将配置保存到 " + target + L"。"));
 			co_return;
 		}
-		std::wstring text = L"The configuration was saved to " + target + L".";
+		std::wstring text = L"配置已保存到 " + target + L"。";
 		if (state.dirty)
-			text += L"\n\nChanges that are not applied yet are not part of the backup.";
-		co_await dialogs::MessageAsync(XamlRoot(), L"Back up", hstring(text));
+			text += L"\n\n尚未应用的更改不包含在此次备份中。";
+		co_await dialogs::MessageAsync(XamlRoot(), L"备份", hstring(text));
 	}
 
 	// Reads a backup into the configuration being edited. Like any other change, it is used once applied.
@@ -69,12 +69,12 @@ namespace winrt::LGTVCompanionUI::implementation
 		DeleteFile(copy.c_str());
 		if (!copied || !restored.isInitialised() || restored.version_loaded_ == 0)
 		{
-			co_await dialogs::MessageAsync(XamlRoot(), L"Restore", L"This file is not an LGTV Companion configuration, or it could not be read.");
+			co_await dialogs::MessageAsync(XamlRoot(), L"还原", L"此文件不是有效的 LGTV Companion 配置文件，或无法读取。");
 			co_return;
 		}
-		std::wstring question = L"The settings and the " + std::to_wstring(restored.devices_.size())
-			+ (restored.devices_.size() == 1 ? L" device" : L" devices") + L" of the backup replace the current ones.\n\nNothing is saved until you select Apply.";
-		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Restore configuration", hstring(question), L"Restore", L"Cancel")))
+		std::wstring question = L"备份中的设置和 " + std::to_wstring(restored.devices_.size())
+			+ L" 台设备将替换当前配置。\n\n在点击“应用”之前不会保存。";
+		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"还原配置", hstring(question), L"还原", L"取消")))
 			co_return;
 		// Apply writes config.json, not the temporary copy the backup was read from
 		restored.setConfigurationFile(CONFIG_FILE);
@@ -112,10 +112,10 @@ namespace winrt::LGTVCompanionUI::implementation
 		RestartStringsList().Children().Clear();
 		if (list.empty())
 		{
-			RestartStringsInfo().Text(L"The app can automatically tell a restart from a shutdown on this system.");
+			RestartStringsInfo().Text(L"应用可以在当前系统上自动区分重启与关机。");
 			return;
 		}
-		RestartStringsInfo().Text(L"Select every word or phrase that refers to a restart or reboot, and leave the others cleared.");
+		RestartStringsInfo().Text(L"请勾选所有表示“重启”或“重新启动”的词语或短语，其他项保持未勾选。");
 		for (auto const& entry : list)
 		{
 			CheckBox box;
@@ -167,14 +167,14 @@ namespace winrt::LGTVCompanionUI::implementation
 	{
 		hstring topic = unbox_value_or<hstring>(sender.as<FrameworkElement>().Tag(), L"");
 		if (topic == L"updates")
-			helpers::ShowHelp(sender, L"Updates", strings::HelpUpdates);
+			helpers::ShowHelp(sender, L"更新", strings::HelpUpdates);
 		else if (topic == L"power")
-			helpers::ShowHelp(sender, L"Power on timeout", strings::HelpPowerOn);
+			helpers::ShowHelp(sender, L"开机超时时间", strings::HelpPowerOn);
 		else if (topic == L"timing")
-			helpers::ShowHelp(sender, L"Shutdown timing", strings::HelpShutdownTiming);
+			helpers::ShowHelp(sender, L"关机触发时机", strings::HelpShutdownTiming);
 		else if (restart_strings_.empty())
-			helpers::ShowHelp(sender, L"Restart detection", strings::HelpRestartStringsAutomatic);
+			helpers::ShowHelp(sender, L"重启检测", strings::HelpRestartStringsAutomatic);
 		else
-			helpers::ShowHelp(sender, L"Restart detection", strings::HelpRestartStringsManualFlyout, L"Contribute to the dictionary", RESTARTWORDSLINK);
+			helpers::ShowHelp(sender, L"重启检测", strings::HelpRestartStringsManualFlyout, L"贡献词条到字典", RESTARTWORDSLINK);
 	}
 }

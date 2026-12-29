@@ -24,7 +24,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	AboutPage::AboutPage()
 	{
 		InitializeComponent();
-		VersionText().Text(hstring(std::wstring(L"Version ") + APP_VERSION));
+		VersionText().Text(hstring(std::wstring(L"版本 ") + APP_VERSION));
 
 		AppState& state = AppState::Get();
 		if (state.pendingUpdateCheck || state.newVersionAvailable)
@@ -55,7 +55,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		auto strong = get_strong();
 		UpdateButton().Visibility(Visibility::Collapsed);
 		UpdateNotesScroller().Visibility(Visibility::Collapsed);
-		ShowUpdateStatus(L"Looking for an updated version...", true);
+		ShowUpdateStatus(L"正在检查新版本...", true);
 
 		auto dispatcher = DispatcherQueue();
 		co_await winrt::resume_background();
@@ -64,20 +64,20 @@ namespace winrt::LGTVCompanionUI::implementation
 
 		if (!release.reachable)
 		{
-			ShowUpdateStatus(L"Could not check for updates. Please check the internet connection and try again.", false);
+			ShowUpdateStatus(L"无法检查更新，请检查网络连接后重试。", false);
 			co_return;
 		}
 		AppState::Get().newVersionAvailable = release.newer;
 		if (!release.newer)
 		{
-			ShowUpdateStatus(L"There is currently no updated version available.", false);
+			ShowUpdateStatus(L"当前已是最新版本。", false);
 			co_return;
 		}
 		update_url_ = release.download_url;
 		UpdateNotes().Text(hstring(release.notes));
 		UpdateNotesScroller().Visibility(release.notes.empty() ? Visibility::Collapsed : Visibility::Visible);
 		UpdateButton().Visibility(update_url_.empty() ? Visibility::Collapsed : Visibility::Visible);
-		ShowUpdateStatus(hstring(std::wstring(APPNAME) + L" " + release.version + L" is available for download."), false);
+		ShowUpdateStatus(hstring(std::wstring(APPNAME) + L" " + release.version + L" 可供下载（官方原版）。"), false);
 	}
 	// Downloads the installer of the new version and starts it. The installer closes this window.
 	fire_and_forget AboutPage::OnUpdateClick(IInspectable const&, RoutedEventArgs const&)
@@ -85,7 +85,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		if (update_busy_ || update_url_.empty())
 			co_return;
 		auto strong = get_strong();
-		ShowUpdateStatus(L"Downloading the installer - please wait...", true);
+		ShowUpdateStatus(L"正在下载安装包，请稍候...", true);
 
 		std::wstring url = update_url_;
 		auto dispatcher = DispatcherQueue();
@@ -93,7 +93,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		bool started = helpers::DownloadAndRunInstaller(url);
 		co_await helpers::ResumeForeground(dispatcher);
 
-		ShowUpdateStatus(started ? L"The installer has been started." : L"The installer could not be downloaded. Please try again, or download it from the releases page.", false);
+		ShowUpdateStatus(started ? L"安装包已启动。" : L"无法下载安装包，请重试或前往发布页面手动下载。", false);
 	}
 	void AboutPage::OnDiscordClick(IInspectable const&, RoutedEventArgs const&)
 	{
@@ -102,7 +102,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	fire_and_forget AboutPage::OnDonateClick(IInspectable const&, RoutedEventArgs const&)
 	{
 		auto strong = get_strong();
-		int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"Donate via PayPal or GitHub Sponsors?", strings::Donate, L"PayPal", L"GitHub Sponsors");
+		int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"通过 PayPal 或 GitHub Sponsors 捐赠？", strings::Donate, L"PayPal", L"GitHub Sponsors");
 		if (choice == 0)
 			helpers::OpenLink(DONATELINK);
 		else if (choice == 1)
@@ -235,7 +235,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		int year = now.wYear, month = now.wMonth, day = now.wDay;
 		if (month != 3 || day != 6 || year <= 2021)
 			return;
-		BirthdayText().Text(hstring(L"Hooray! LGTV Companion turns " + std::to_wstring(year - 2021) + L" today"));
+		BirthdayText().Text(hstring(L"太棒了！今天是 LGTV Companion 成立 " + std::to_wstring(year - 2021) + L" 周年"));
 		BirthdayText().Visibility(Visibility::Visible);
 
 		static bool confetti_shown = false;

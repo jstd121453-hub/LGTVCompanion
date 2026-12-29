@@ -56,7 +56,7 @@ namespace dialogs
 	}
 	IAsyncAction MessageAsync(XamlRoot root, hstring title, hstring text)
 	{
-		co_await ShowAsync(root, title, textContent(text), L"", L"", L"OK", ContentDialogButton::Close);
+		co_await ShowAsync(root, title, textContent(text), L"", L"", L"确定", ContentDialogButton::Close);
 	}
 	IAsyncOperation<bool> ConfirmAsync(XamlRoot root, hstring title, hstring text, hstring yes, hstring no)
 	{
@@ -73,7 +73,7 @@ namespace dialogs
 		AppState& state = AppState::Get();
 		if (state.prefs.version_loaded_ >= 2 || state.repairPromptAccepted)
 			co_return true;
-		if (!(co_await ConfirmAsync(root, L"Device pairing", strings::RepairPrompt)))
+		if (!(co_await ConfirmAsync(root, L"设备配对", strings::RepairPrompt)))
 			co_return false;
 		state.prefs.resetSessionKeys(true);
 		state.repairPromptAccepted = true;

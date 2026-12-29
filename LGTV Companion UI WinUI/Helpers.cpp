@@ -159,7 +159,7 @@ namespace helpers
 		winrt::com_ptr<IFileDialog> dialog;
 		if (FAILED(CoCreateInstance(save ? CLSID_FileSaveDialog : CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(dialog.put()))))
 			return result;
-		COMDLG_FILTERSPEC filters[] = { { L"LGTV Companion configuration", L"*.json" }, { L"All files", L"*.*" } };
+		COMDLG_FILTERSPEC filters[] = { { L"LGTV Companion 配置文件", L"*.json" }, { L"所有文件", L"*.*" } };
 		dialog->SetFileTypes(2, filters);
 		dialog->SetDefaultExtension(L"json");
 		DWORD options = 0;
@@ -236,7 +236,7 @@ namespace helpers
 			{
 				if (!flush())
 				{
-					error = L"One or several MAC addresses is incorrect.";
+					error = L"一个或多个 MAC 地址格式不正确。";
 					return false;
 				}
 			}
@@ -246,13 +246,13 @@ namespace helpers
 				line += (char)c;
 			else
 			{
-				error = L"One or several MAC addresses contain illegal characters.";
+				error = L"一个或多个 MAC 地址包含非法字符。";
 				return false;
 			}
 		}
 		if (!flush())
 		{
-			error = L"One or several MAC addresses is incorrect.";
+			error = L"一个或多个 MAC 地址格式不正确。";
 			return false;
 		}
 		return true;

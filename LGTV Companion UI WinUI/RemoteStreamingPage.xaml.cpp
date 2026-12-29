@@ -54,6 +54,6 @@ namespace winrt::LGTVCompanionUI::implementation
 	void RemoteStreamingPage::OnSelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) { Commit(); }
 	void RemoteStreamingPage::OnHelpClick(IInspectable const& sender, RoutedEventArgs const&)
 	{
-		helpers::ShowHelp(sender, L"Remote streaming", strings::HelpRemoteStreaming);
+		helpers::ShowHelp(sender, L"远程串流", strings::HelpRemoteStreaming);
 	}
 }

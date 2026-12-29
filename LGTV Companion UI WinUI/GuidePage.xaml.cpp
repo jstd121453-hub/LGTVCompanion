@@ -25,7 +25,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	GuidePage::GuidePage()
 	{
 		InitializeComponent();
-		Crumbs().ItemsSource(single_threaded_vector<IInspectable>({ box_value(L"Devices"), box_value(L"Configuration guide") }));
+		Crumbs().ItemsSource(single_threaded_vector<IInspectable>({ box_value(L"设备"), box_value(L"配置指南") }));
 	}
 	void GuidePage::OnCrumbClicked(Controls::BreadcrumbBar const&, Controls::BreadcrumbBarItemClickedEventArgs const& args)
 	{

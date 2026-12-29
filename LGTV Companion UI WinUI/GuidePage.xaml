@@ -58,7 +58,7 @@
                     <FontWeight x:Key="BreadcrumbBarItemFontWeight">SemiBold</FontWeight>
                 </BreadcrumbBar.Resources>
                 </BreadcrumbBar>
-                <TextBlock Text="Five steps to let LGTV Companion power your LG webOS TV on and off together with the PC." Style="{StaticResource RowDescriptionStyle}" Margin="0,0,0,16" />
+                <TextBlock Text="只需五步，即可让 LGTV Companion 联动电脑自动开关你的 LG webOS 电视。" Style="{StaticResource RowDescriptionStyle}" Margin="0,0,0,16" />
 
                 <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8">
                     <Grid Padding="16" ColumnSpacing="16">
@@ -70,27 +70,27 @@
                             <TextBlock Text="1" Style="{StaticResource GuideBadgeTextStyle}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Prepare the TV" Style="{StaticResource GuideStepTitleStyle}" />
-                            <TextBlock Text="Power on the TV and connect it to your local network, with Wi-Fi or a cable." Style="{StaticResource GuideTextStyle}" />
-                            <TextBlock Text="Allow the TV to be turned on over the network. This is needed even with a cable connection. Press the settings (cog) button on the remote and go to:" Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="准备电视" Style="{StaticResource GuideStepTitleStyle}" />
+                            <TextBlock Text="开启电视，并通过 Wi-Fi 或网线连接到你的局域网。" Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="允许通过网络唤醒电视（即使使用有线连接也必须开启）。按遥控器上的设置（齿轮）键并前往：" Style="{StaticResource GuideTextStyle}" />
                             <Border Style="{StaticResource GuideSampleStyle}">
                                 <StackPanel Spacing="12">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <FontIcon Glyph="&#xE7F4;" FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <TextBlock Text="On the TV" Style="{StaticResource RowDescriptionStyle}" VerticalAlignment="Center" />
+                                        <TextBlock Text="在电视上" Style="{StaticResource RowDescriptionStyle}" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="120" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="Recent models:" Style="{StaticResource RowDescriptionStyle}" VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" TextWrapping="Wrap"><Run Text="All Settings" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="General" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="Devices" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="External Devices" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="TV On With Mobile" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="Turn on via Wi&#x2011;Fi" FontWeight="SemiBold" /></TextBlock>
+                                        <TextBlock Text="较新机型：" Style="{StaticResource RowDescriptionStyle}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" TextWrapping="Wrap"><Run Text="全部设置" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="常规" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="设备" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="外部设备" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="使用移动设备开启电视" /><Run Text="  &#x203A;  " Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run Text="通过 Wi&#x2011;Fi 开启" FontWeight="SemiBold" /></TextBlock>
                                     </Grid>
                                 </StackPanel>
                             </Border>
-                            <TextBlock Text="In the administration pages of your router, give the TV a fixed IP address (a DHCP reservation), so that its address never changes." Style="{StaticResource GuideTextStyle}" />
-                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Tip" Message="Set the TV's own automatic power off to a long time, for example 8 hours, so that the TV does not turn itself off while you use the PC. Go to: All Settings &#x203A; General &#x203A; OLED Care &#x203A; Device Self-Care &#x203A; Energy Saving &#x203A; Auto Power Off." />
+                            <TextBlock Text="建议在路由器后台为电视分配固定 IP 地址（DHCP 静态绑定），以免重启后 IP 发生变化。" Style="{StaticResource GuideTextStyle}" />
+                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="提示" Message="请将电视自带的自动关机时间设长一些（例如 8 小时），避免使用电脑时电视自动关机。路径：全部设置 &#x203A; 常规 &#x203A; OLED 保养 &#x203A; 设备自我维护 &#x203A; 节能 &#x203A; 自动关机。" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -104,21 +104,21 @@
                             <TextBlock Text="2" Style="{StaticResource GuideBadgeTextStyle}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Add the TV" Style="{StaticResource GuideStepTitleStyle}" />
-                            <TextBlock Text="Open Devices and select Scan for devices. LGTV Companion looks for the webOS devices that Windows already knows on your network and adds them." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="添加电视" Style="{StaticResource GuideStepTitleStyle}" />
+                            <TextBlock Text="打开“设备”页面并点击“扫描设备”。LGTV Companion 会查找 Windows 在局域网中已发现的 webOS 设备并添加它们。" Style="{StaticResource GuideTextStyle}" />
                             <Border Style="{StaticResource GuideSampleStyle}">
                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
                                     <StackPanel Orientation="Horizontal" Spacing="8" Width="420">
-                                        <Button Content="Add manually" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
-                                        <Button Content="Scan for devices" Style="{StaticResource AccentButtonStyle}" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                        <Button Content="手动添加" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                        <Button Content="扫描设备" Style="{StaticResource AccentButtonStyle}" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
                                         <Button Height="32" IsTabStop="False" AutomationProperties.AccessibilityView="Raw">
                                             <FontIcon Glyph="&#xE712;" FontSize="14" />
                                         </Button>
                                     </StackPanel>
                                 </Viewbox>
                             </Border>
-                            <TextBlock Text="If the scan does not find your TV, select Add manually and enter a name, the IP address and the MAC address. Both addresses are in the network settings of the TV." Style="{StaticResource GuideTextStyle}" />
-                            <HyperlinkButton Content="Open Devices" Padding="0" Click="OnDevicesClick" />
+                            <TextBlock Text="如果扫描未找到你的电视，请点击“手动添加”并输入名称、IP 地址和 MAC 地址（这两项可在电视的网络设置中查看）。" Style="{StaticResource GuideTextStyle}" />
+                            <HyperlinkButton Content="打开设备页面" Padding="0" Click="OnDevicesClick" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -132,8 +132,8 @@
                             <TextBlock Text="3" Style="{StaticResource GuideBadgeTextStyle}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Check the settings" Style="{StaticResource GuideStepTitleStyle}" />
-                            <TextBlock Text="Each TV is shown as a card. Leave 'Automatically manage' turned on and LGTV Companion will react to the power events of the PC (shutdown, restart, sleep, resume and idle) for that TV." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="检查设置" Style="{StaticResource GuideStepTitleStyle}" />
+                            <TextBlock Text="每台电视会显示为一张卡片。保持“自动管理”开启后，LGTV Companion 会针对该电视响应电脑的电源事件（关机、重启、睡眠、唤醒和空闲）。" Style="{StaticResource GuideTextStyle}" />
                             <Border Style="{StaticResource GuideSampleStyle}">
                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
                                     <Border Style="{StaticResource CardStyle}" Width="760">
@@ -153,21 +153,21 @@
                                                 <TextBlock Text="192.168.1.50  &#xB7;  AA:BB:CC:DD:EE:FF" Style="{StaticResource RowDescriptionStyle}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                                <TextBlock Text="Automatically manage" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                <TextBlock Text="自动管理" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 <ToggleSwitch IsOn="True" Style="{StaticResource RowToggleStyle}" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                                <Button Content="Test" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
-                                                <Button Content="Turn on" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
-                                                <Button Content="Turn off" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                                <Button Content="测试" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                                <Button Content="开机" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                                <Button Content="关机" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
                                             </StackPanel>
                                             <FontIcon Grid.Column="4" Glyph="&#xE76C;" FontSize="12" Margin="8,0,12,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                         </Grid>
                                     </Border>
                                 </Viewbox>
                             </Border>
-                            <TextBlock Text="Select the card to open the settings of that TV: its addresses, how it is woken over the network and its HDMI input. The automatic Wake-on-LAN method works for most networks. If the TV has trouble powering on, try the other methods." Style="{StaticResource GuideTextStyle}" />
-                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Tip" Message="The &quot;Learn more&quot; links in the descriptions explain the options of that part of the page." />
+                            <TextBlock Text="点击卡片可打开该电视的详细设置：地址、网络唤醒方式和 HDMI 输入源。大多数网络使用默认的“自动”唤醒方式即可；若无法开机，可尝试其他方式。" Style="{StaticResource GuideTextStyle}" />
+                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="提示" Message="描述文字中的“了解更多”链接会说明对应选项的详细含义。" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -181,8 +181,8 @@
                             <TextBlock Text="4" Style="{StaticResource GuideBadgeTextStyle}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Apply the changes" Style="{StaticResource GuideStepTitleStyle}" />
-                            <TextBlock Text="Changes are not active until you apply them. While there are changes that are not applied, a bar is shown at the top of every page. Select Apply to save the configuration and restart the LGTV Companion service." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="应用更改" Style="{StaticResource GuideStepTitleStyle}" />
+                            <TextBlock Text="修改不会立即生效，直到你点击应用。有未应用的更改时，每个页面顶部都会显示提示栏。点击“应用”以保存配置并重启 LGTV Companion 服务。" Style="{StaticResource GuideTextStyle}" />
                             <Border Style="{StaticResource GuideSampleStyle}">
                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
                                     <Border Width="760" Padding="16,10,16,10" Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}"
@@ -196,16 +196,16 @@
                                             </Grid.ColumnDefinitions>
                                             <FontIcon Glyph="&#xE946;" Foreground="{ThemeResource AccentFillColorDefaultBrush}" VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap">
-                                                <Run FontWeight="SemiBold" Text="You have changes that aren't applied yet." />
-                                                <Run Text="Applying restarts the LGTV Companion service." />
+                                                <Run FontWeight="SemiBold" Text="你有尚未应用的更改。" />
+                                                <Run Text="应用后将重启 LGTV Companion 服务。" />
                                             </TextBlock>
-                                            <Button Grid.Column="2" Content="Discard" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
-                                            <Button Grid.Column="3" Content="Apply" Style="{StaticResource AccentButtonStyle}" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                            <Button Grid.Column="2" Content="放弃" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
+                                            <Button Grid.Column="3" Content="应用" Style="{StaticResource AccentButtonStyle}" IsTabStop="False" AutomationProperties.AccessibilityView="Raw" />
                                         </Grid>
                                     </Border>
                                 </Viewbox>
                             </Border>
-                            <TextBlock Text="After you apply, the TV shows a pairing prompt the first time. Accept it with the remote." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="点击应用后，电视首次会弹出配对提示，请用遥控器选择确认。" Style="{StaticResource GuideTextStyle}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -219,27 +219,27 @@
                             <TextBlock Text="5" Style="{StaticResource GuideBadgeTextStyle}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Test it" Style="{StaticResource GuideStepTitleStyle}" />
-                            <TextBlock Text="On the card of the TV, select Test. The TV powers off, and powers on again when you select OK, or press the Enter key. Test, Turn on and Turn off are available when there are no changes waiting to be applied." Style="{StaticResource GuideTextStyle}" />
-                            <TextBlock Text="That's all folks! You can close this window and the service keeps running in the background." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="测试一下" Style="{StaticResource GuideStepTitleStyle}" />
+                            <TextBlock Text="在电视卡片上点击“测试”。电视会关机，在点击弹窗“确定”或按回车键后会重新开机。仅在没有未应用更改时，“测试”、“开机”和“关机”按钮可用。" Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Text="全部完成！现在你可以关闭此窗口，后台服务将继续运行。" Style="{StaticResource GuideTextStyle}" />
                         </StackPanel>
                     </Grid>
                 </Border>
 
-                <TextBlock Text="More options" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock Text="更多选项" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8">
                     <StackPanel Padding="16" Spacing="8">
-                            <TextBlock Text="User idle mode blanks the screen when you are not using the PC. It works separately from the power options of Windows and gives the most protection against screen burn-in." Style="{StaticResource GuideTextStyle}" />
-                            <HyperlinkButton Content="Open User idle mode" Padding="0" Click="OnIdleClick" />
-                            <TextBlock Text="If Windows is not in English and the TV powers off when the PC restarts, open General and select the words that your system uses for a restart." Style="{StaticResource GuideTextStyle}" />
-                            <HyperlinkButton Content="Open General" Padding="0" Click="OnGeneralClick" />
+                            <TextBlock Text="用户空闲模式会在你不使用电脑时自动黑屏。它独立于 Windows 电源选项工作，能提供更强的防烧屏保护。" Style="{StaticResource GuideTextStyle}" />
+                            <HyperlinkButton Content="打开用户空闲模式" Padding="0" Click="OnIdleClick" />
+                            <TextBlock Text="如果你的 Windows 不是英文版且电脑重启时电视意外关机，请打开“常规”页面并勾选系统中表示“重启”的词语。" Style="{StaticResource GuideTextStyle}" />
+                            <HyperlinkButton Content="打开常规设置" Padding="0" Click="OnGeneralClick" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Troubleshooting" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock Text="故障排查" Style="{StaticResource SectionHeaderStyle}" />
                 <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,8">
                     <Expander.Header>
-                        <TextBlock Text="The TV does not power on" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
+                        <TextBlock Text="电视无法开机" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
                     </Expander.Header>
                     <StackPanel Spacing="8">
                             <Grid ColumnSpacing="8">
@@ -248,7 +248,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                            <TextBlock Grid.Column="1" Text="Turn on via Wi-Fi must be turned on in the TV, even when it is connected with a cable. See step 1." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Grid.Column="1" Text="必须在电视设置中开启“通过 Wi-Fi 开启”，即使使用网线连接也一样。请参考步骤 1。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -256,7 +256,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="Some TVs also need Quickstart+ (models up to 2021) or Always ready (models from 2022) turned on, and HDD Eco mode turned off, so that the network adapter stays active." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="部分电视还需开启“Quickstart+”（2021 年及更早机型）或“随时就绪 (Always Ready)”（2022 年及更新机型），并关闭 HDD 节能模式，以保持网卡在待机时活跃。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -264,7 +264,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="Check the IP address and the MAC address of the device, and try another wake-on-LAN method." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="请检查设备的 IP 地址和 MAC 地址，并尝试切换其他 Wake-on-LAN 唤醒方式。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -272,7 +272,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                            <TextBlock Grid.Column="1" Text="Check that your network does not block Wake-on-LAN broadcasts. Some mesh Wi-Fi systems and managed switches do." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Grid.Column="1" Text="检查你的网络是否拦截了 Wake-on-LAN 广播包（部分 Mesh Wi-Fi 或管理型交换机可能会拦截）。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -280,7 +280,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="If the TV lost its connection to the router while it was off (a router restart, a power cut, a firmware update), it may not reconnect by itself. Power it on once with the remote." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="如果电视在关机期间与路由器断开了连接（如路由器重启、停电、固件更新），可能无法自行重连。请用遥控器手动开机一次。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -288,7 +288,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="If the TV does not power on when the monitor configuration of Windows changes, turn on Always ready (models from 2022)." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="如果 Windows 显示器配置变化时电视没有开机，请开启“随时就绪 (Always Ready)”（2022 年及更新机型）。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -296,7 +296,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="After powering the TV off with the remote, or after its automatic power off, you may have to power it on with the remote once." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="用遥控器关机或电视自动关机后，可能需要先用遥控器开机一次。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -304,13 +304,13 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="Some TVs cannot be powered on while they run an automatic pixel refresh. Wait until it has finished." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="部分电视在执行自动像素刷新时无法被唤醒，请等待刷新完成。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                     </StackPanel>
                 </Expander>
                 <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,8">
                     <Expander.Header>
-                        <TextBlock Text="The TV does not power off" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
+                        <TextBlock Text="电视无法关机" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
                     </Expander.Header>
                     <StackPanel Spacing="8">
                             <Grid ColumnSpacing="8">
@@ -319,7 +319,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="The IP address may be wrong. Check it, and give the TV a static DHCP lease in your router." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="IP 地址可能不正确。请核对并在路由器中为电视设置静态 DHCP 绑定。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -327,15 +327,15 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                            <TextBlock Grid.Column="1" Text="The TV may not be paired. Remove the device, select Apply, then add it back and accept the pairing prompt on the TV." Style="{StaticResource GuideTextStyle}" />
+                            <TextBlock Grid.Column="1" Text="电视可能尚未配对。请移除该设备并点击“应用”，然后重新添加并在电视上确认配对提示。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
-                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Tip" Message="Turn on logging and read the log. It often shows what the problem is." />
-                            <HyperlinkButton Content="Open Logs" Padding="0" Click="OnLogsClick" />
+                            <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="提示" Message="开启日志记录并查看日志，通常可以直接定位问题原因。" />
+                            <HyperlinkButton Content="打开日志页面" Padding="0" Click="OnLogsClick" />
                     </StackPanel>
                 </Expander>
                 <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,8">
                     <Expander.Header>
-                        <TextBlock Text="Limitations" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
+                        <TextBlock Text="使用限制" Style="{StaticResource RowTitleStyle}" Margin="0,16,0,16" />
                     </Expander.Header>
                     <StackPanel Spacing="8">
                             <Grid ColumnSpacing="8">
@@ -344,7 +344,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="The TV can only be powered on and off while the PC and the TV are both connected to the network." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="只有在电脑和电视都已连接到网络时，才能自动控制开关机。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -352,12 +352,12 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="&#x2022;" Style="{StaticResource GuideTextStyle}" />
-                                <TextBlock Grid.Column="1" Text="The TV must be on the same subnet (VLAN) as the PC. It is powered on with a wake-on-LAN packet, which does not leave the subnet." Style="{StaticResource GuideTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="电视必须与电脑处于同一子网 (VLAN) 中，因为网络唤醒 (Wake-on-LAN) 数据包无法跨子网传输。" Style="{StaticResource GuideTextStyle}" />
                             </Grid>
                     </StackPanel>
                 </Expander>
 
-                <HyperlinkButton Content="Full documentation on GitHub" NavigateUri="https://github.com/JPersson77/LGTVCompanion#readme" Margin="0,8,0,0" Padding="0" />
+                <HyperlinkButton Content="在 GitHub 查看完整文档" NavigateUri="https://github.com/JPersson77/LGTVCompanion#readme" Margin="0,8,0,0" Padding="0" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

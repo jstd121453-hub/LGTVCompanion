@@ -1,0 +1,104 @@
+name: Build zh-CN
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'LGTV Companion UI WinUI/**'
+      - 'LGTV Companion Setup/**'
+      - 'Common/**'
+      - 'vcpkg.json'
+      - '.github/workflows/build-zh-cn.yml'
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: 'Target architecture'
+        required: false
+        default: 'x64'
+        type: choice
+        options:
+          - x64
+          - arm64
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-zh-cn-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VCPKG_VERSION: '2026.10.16'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Release]
+        arch: [x64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out vcpkg ${{ env.VCPKG_VERSION }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: microsoft/vcpkg
+          ref: ${{ env.VCPKG_VERSION }}
+          path: vcpkg
+          persist-credentials: false
+
+      - name: Set up vcpkg
+        shell: pwsh
+        run: |
+          $root  = "${{ github.workspace }}\vcpkg"
+          $cache = "${{ runner.temp }}\vcpkg-cache"
+          New-Item -ItemType Directory -Force -Path $cache | Out-Null
+          & "$root\bootstrap-vcpkg.bat" -disableMetrics
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$root\vcpkg.exe" integrate install
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "VCPKG_ROOT=$root"                                  >> $env:GITHUB_ENV
+          "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> $env:GITHUB_ENV
+          "VCPKG_CACHE_DIR=$cache"                            >> $env:GITHUB_ENV
+
+      - name: Restore vcpkg binary cache
+        id: vcpkg-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_CACHE_DIR }}
+          key: vcpkg-${{ inputs.arch || matrix.arch }}-${{ env.VCPKG_VERSION }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: |
+            vcpkg-${{ inputs.arch || matrix.arch }}-${{ env.VCPKG_VERSION }}-
+
+      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+      - name: Build
+        run: msbuild LGTVCompanion.sln /restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ inputs.arch || matrix.arch }} /p:VcpkgEnableManifest=true
+
+      - name: Save vcpkg binary cache
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_CACHE_DIR }}
+          key: vcpkg-${{ inputs.arch || matrix.arch }}-${{ env.VCPKG_VERSION }}-${{ hashFiles('vcpkg.json') }}
+
+      - name: Upload installer (unsigned)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LGTVCompanion-zh-CN-Setup-${{ inputs.arch || matrix.arch }}
+          path: 'LGTV Companion Setup/bin/${{ inputs.arch || matrix.arch }}/${{ matrix.configuration }}/'
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LGTVCompanion-zh-CN-Output-${{ inputs.arch || matrix.arch }}
+          path: '${{ inputs.arch || matrix.arch }}/${{ matrix.configuration }}/'
+          retention-days: 14

@@ -17,9 +17,9 @@
                         <RepositionThemeTransition IsStaggeringEnabled="False" />
                     </TransitionCollection>
                 </StackPanel.ChildrenTransitions>
-                <TextBlock Text="General" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="常规" Style="{StaticResource PageTitleStyle}" />
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}" Margin="0,0,0,4">
-                    <TextBlock Text="Updates" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="更新" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
@@ -29,24 +29,24 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Updates" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="更新" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="Notify of new versions, or install them silently." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="updates" Click="OnHelpClick" AutomationProperties.Name="Learn more about Updates" /></InlineUIContainer>
+                                        <Run Text="有新版本时通知，或静默安装更新。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="updates" Click="OnHelpClick" AutomationProperties.Name="了解更多关于更新的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
                             <ComboBox x:Name="UpdateCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged">
-                                <ComboBoxItem Content="Off" />
-                                <ComboBoxItem Content="Notify only" />
-                                <ComboBoxItem Content="Silent install" />
+                                <ComboBoxItem Content="关闭" />
+                                <ComboBoxItem Content="仅通知" />
+                                <ComboBoxItem Content="静默安装" />
                             </ComboBox>
                         </Grid>
                     </StackPanel>
                 </Border>
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Startup" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="启动" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
@@ -56,11 +56,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Power on timeout (seconds)" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="开机超时时间（秒）" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="The longest time the app keeps trying to power on devices." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="power" Click="OnHelpClick" AutomationProperties.Name="Learn more about Power on" /></InlineUIContainer>
+                                        <Run Text="应用尝试唤醒设备的最长等待时间。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="power" Click="OnHelpClick" AutomationProperties.Name="了解更多关于开机的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
@@ -69,7 +69,7 @@
                     </StackPanel>
                 </Border>
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Shutdown" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="关机" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
@@ -79,18 +79,18 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Timing" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="触发时机" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="When the app acts during a shutdown or restart." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="timing" Click="OnHelpClick" AutomationProperties.Name="Learn more about Shutdown" /></InlineUIContainer>
+                                        <Run Text="决定在关机或重启过程中何时执行操作。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="timing" Click="OnHelpClick" AutomationProperties.Name="了解更多关于关机的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
                             <ComboBox x:Name="TimingCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged">
-                                <ComboBoxItem Content="Default" />
-                                <ComboBoxItem Content="Early" />
-                                <ComboBoxItem Content="Delayed" />
+                                <ComboBoxItem Content="默认" />
+                                <ComboBoxItem Content="提前" />
+                                <ComboBoxItem Content="延迟" />
                             </ComboBox>
                         </Grid>
                     </StackPanel>
@@ -98,11 +98,11 @@
                 <Border Style="{StaticResource CardStyle}" Padding="16,12,16,12" Margin="0,8,0,0">
                     <StackPanel Spacing="4">
                         <StackPanel>
-                            <TextBlock Text="Restart detection" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="重启检测" Style="{StaticResource RowTitleStyle}" />
                             <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                 <Paragraph>
                                     <Run x:Name="RestartStringsInfo" />
-                                    <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="restart" Click="OnHelpClick" AutomationProperties.Name="Learn more about Restart detection" /></InlineUIContainer>
+                                    <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="restart" Click="OnHelpClick" AutomationProperties.Name="了解更多关于重启检测的信息" /></InlineUIContainer>
                                 </Paragraph>
                             </RichTextBlock>
                         </StackPanel>
@@ -111,7 +111,7 @@
                 </Border>
 
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Backup" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="备份" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
                 <Border Style="{StaticResource CardStyle}">
                     <Grid Style="{StaticResource RowStyle}">
@@ -121,11 +121,11 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Back up or restore the configuration" Style="{StaticResource RowTitleStyle}" />
-                            <TextBlock Text="All settings and devices in one file. It includes the pairing keys of your devices, so keep it private." Style="{StaticResource RowDescriptionStyle}" />
+                            <TextBlock Text="备份或还原配置" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="将所有设置和设备导出到一个文件中。其中包含设备的配对密钥，请妥善保管。" Style="{StaticResource RowDescriptionStyle}" />
                         </StackPanel>
-                        <Button Grid.Column="1" Content="Back up..." VerticalAlignment="Center" Click="OnBackupClick" />
-                        <Button Grid.Column="2" Content="Restore..." VerticalAlignment="Center" Click="OnRestoreClick" />
+                        <Button Grid.Column="1" Content="备份..." VerticalAlignment="Center" Click="OnBackupClick" />
+                        <Button Grid.Column="2" Content="还原..." VerticalAlignment="Center" Click="OnRestoreClick" />
                     </Grid>
                 </Border>
             </StackPanel>

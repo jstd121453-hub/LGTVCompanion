@@ -19,7 +19,7 @@ namespace
 	// order of the Wake-on-LAN radio buttons
 	constexpr int WAKE_METHODS[] = { WOL_TYPE_AUTO, WOL_TYPE_NETWORKBROADCAST, WOL_TYPE_IP, WOL_TYPE_SUBNETBROADCAST };
 	// the adapter list entry of a saved adapter that is not connected right now
-	constexpr wchar_t ADAPTER_NOT_CONNECTED[] = L"(adapter not connected)";
+	constexpr wchar_t ADAPTER_NOT_CONNECTED[] = L"(网卡未连接)";
 }
 
 namespace winrt::LGTVCompanionUI::implementation
@@ -49,7 +49,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		Device const& device = state.prefs.devices_[index_];
 		loading_ = true;
 
-		SetTitle(device.name.empty() ? hstring(L"(no name)") : hstring(tools::widen(device.name)));
+		SetTitle(device.name.empty() ? hstring(L"(未命名)") : hstring(tools::widen(device.name)));
 		NameBox().Text(tools::widen(device.name));
 		IpBox().Text(tools::widen(device.ip));
 		MacBox().Text(helpers::JoinMacAddresses(device.mac_addresses));
@@ -64,7 +64,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		// a saved adapter that is not connected right now is still listed, so opening the page does not reset it
 		adapters_ = helpers::ListNetworkAdapters();
 		AdapterCombo().Items().Clear();
-		AdapterCombo().Items().Append(box_value(L"Automatic"));
+		AdapterCombo().Items().Append(box_value(L"自动"));
 		int adapter = 0;
 		for (size_t i = 0; i < adapters_.size(); i++)
 		{
@@ -105,11 +105,11 @@ namespace winrt::LGTVCompanionUI::implementation
 			if (adapter > 0 && adapter <= (int)adapters_.size())
 			{
 				std::wstring const& name = adapters_[adapter - 1].name;
-				summary += name == ADAPTER_NOT_CONNECTED ? L" method, sent from an adapter that is not connected" : L" method, sent from adapter " + name;
+				summary += name == ADAPTER_NOT_CONNECTED ? L" 方式，从当前未连接的网卡发送" : L" 方式，从网卡 " + name + L" 发送";
 			}
 			else
-				summary += L" method, sent from any adapter";
-			WakeSummary().Text(hstring(summary + L"."));
+				summary += L" 方式，从任意网卡发送";
+			WakeSummary().Text(hstring(summary + L"。"));
 		}
 	}
 
@@ -123,7 +123,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		UpdateEnabledControls();
 
 		helpers::Set(device.name, tools::narrow(std::wstring(NameBox().Text())), changed);
-		SetTitle(device.name.empty() ? hstring(L"(no name)") : NameBox().Text());
+		SetTitle(device.name.empty() ? hstring(L"(未命名)") : NameBox().Text());
 
 		std::wstring ip = std::wstring(IpBox().Text());
 		helpers::Set(device.ip, tools::narrow(ip), changed);
@@ -136,7 +136,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		{
 			helpers::Set(device.mac_addresses, macs, changed);
 			if (macs.empty())
-				mac_error = L"At least one MAC address is needed.";
+				mac_error = L"至少需要一个 MAC 地址。";
 		}
 		MacError().Text(mac_error);
 		MacError().Visibility(mac_error.empty() ? Visibility::Collapsed : Visibility::Visible);
@@ -171,7 +171,7 @@ namespace winrt::LGTVCompanionUI::implementation
 
 	void DevicePage::SetTitle(hstring const& name)
 	{
-		Crumbs().ItemsSource(single_threaded_vector<IInspectable>({ box_value(L"Devices"), box_value(name) }));
+		Crumbs().ItemsSource(single_threaded_vector<IInspectable>({ box_value(L"设备"), box_value(name) }));
 	}
 	void DevicePage::OnCrumbClicked(BreadcrumbBar const&, BreadcrumbBarItemClickedEventArgs const& args)
 	{
@@ -186,7 +186,7 @@ namespace winrt::LGTVCompanionUI::implementation
 			std::wstring name(NameBox().Text());
 			size_t first = name.find_first_not_of(L" \t");
 			name = first == std::wstring::npos ? L"" : name.substr(first, name.find_last_not_of(L" \t") - first + 1);
-			NameHint().Text(tools::tolower(name) == L"wisely" ? L"A wise choice." : L"The name shown in the app, choose wisely.");
+			NameHint().Text(tools::tolower(name) == L"wisely" ? L"明智的选择。" : L"在应用中显示的名称，请谨慎选择。");
 		}
 		Commit();
 	}
@@ -198,19 +198,19 @@ namespace winrt::LGTVCompanionUI::implementation
 	{
 		hstring topic = unbox_value_or<hstring>(sender.as<FrameworkElement>().Tag(), L"");
 		if (topic == L"device")
-			helpers::ShowHelp(sender, L"Device information", strings::HelpDevice);
+			helpers::ShowHelp(sender, L"设备信息", strings::HelpDevice);
 		else if (topic == L"network")
-			helpers::ShowHelp(sender, L"Wake-on-LAN", strings::HelpNetwork);
+			helpers::ShowHelp(sender, L"网络唤醒 (Wake-on-LAN)", strings::HelpNetwork);
 		else if (topic == L"connection")
-			helpers::ShowHelp(sender, L"Connection", strings::HelpConnection);
+			helpers::ShowHelp(sender, L"连接", strings::HelpConnection);
 		else
-			helpers::ShowHelp(sender, L"Source input", strings::HelpSourceInput);
+			helpers::ShowHelp(sender, L"输入源", strings::HelpSourceInput);
 	}
 
 	fire_and_forget DevicePage::OnRemoveClick(IInspectable const&, RoutedEventArgs const&)
 	{
 		auto strong = get_strong();
-		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Remove device", L"You are about to remove this device.\n\nDo you want to continue?", L"Remove", L"Cancel")))
+		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"移除设备", L"即将移除此设备。\n\n确定要继续吗？", L"移除", L"取消")))
 			co_return;
 		AppState& state = AppState::Get();
 		if (index_ >= 0 && index_ < (int)state.prefs.devices_.size())

@@ -57,7 +57,7 @@
                         <RepositionThemeTransition IsStaggeringEnabled="False" />
                     </TransitionCollection>
                 </StackPanel.ChildrenTransitions>
-                <TextBlock Text="About" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="关于" Style="{StaticResource PageTitleStyle}" />
                 <Border Style="{StaticResource CardStyle}" PointerPressed="OnCardPressed">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -88,13 +88,13 @@
                                 </Grid>
                             </Grid>
                             <StackPanel x:Name="AppTextPanel" Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Text="LGTV Companion" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Text="LGTV Companion（简体中文版）" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock x:Name="VersionText" Style="{StaticResource RowDescriptionStyle}" />
                                 <TextBlock x:Name="BirthdayText" Visibility="Collapsed" Style="{StaticResource RowDescriptionStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                             </StackPanel>
                             <TextBlock x:Name="CrtQuipText" Grid.Column="1" Visibility="Collapsed" VerticalAlignment="Center"
                                        Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                            <Button x:Name="CheckUpdatesButton" Grid.Column="2" Content="Check for updates" VerticalAlignment="Center" Click="OnCheckUpdatesClick" />
+                            <Button x:Name="CheckUpdatesButton" Grid.Column="2" Content="检查更新" VerticalAlignment="Center" Click="OnCheckUpdatesClick" />
                         </Grid>
                         <StackPanel x:Name="UpdatePanel" Visibility="Collapsed">
                             <Border Style="{StaticResource RowDividerStyle}" />
@@ -107,19 +107,19 @@
                                     <TextBlock x:Name="UpdateNotes" Style="{StaticResource RowDescriptionStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Margin="0,0,16,0" />
                                 </ScrollViewer>
                                 <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <Button x:Name="UpdateButton" Content="Update" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnUpdateClick" />
-                                    <HyperlinkButton Content="Releases and changelog" NavigateUri="https://github.com/JPersson77/LGTVCompanion/releases" VerticalAlignment="Center" Padding="0" />
+                                    <Button x:Name="UpdateButton" Content="更新" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnUpdateClick" />
+                                    <HyperlinkButton Content="版本发布与更新日志" NavigateUri="https://github.com/JPersson77/LGTVCompanion/releases" VerticalAlignment="Center" Padding="0" />
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <StackPanel Padding="16,12,16,12" Spacing="4">
-                            <TextBlock Text="Controls LG webOS TVs and displays from the PC: power them on and off with the PC, blank the screen when idle, and more." Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="通过电脑控制 LG webOS 电视与显示器：随电脑同步开关机、空闲自动黑屏等。" Style="{StaticResource RowTitleStyle}" />
                             <TextBlock Text="© 2021-2026 Jörgen Persson" Style="{StaticResource RowDescriptionStyle}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
-                <TextBlock Text="Links" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock Text="链接" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -127,7 +127,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Source code and documentation" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
+                            <TextBlock Text="源代码与文档" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
                             <HyperlinkButton Grid.Column="1" Content="GitHub" NavigateUri="https://github.com/JPersson77/LGTVCompanion" VerticalAlignment="Center" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
@@ -136,7 +136,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Help and discussion" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
+                            <TextBlock Text="帮助与讨论" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
                             <HyperlinkButton Grid.Column="1" Content="Discord" Click="OnDiscordClick" VerticalAlignment="Center" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
@@ -146,24 +146,24 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Support your local Software Developer?" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="This is free software, but your support is appreciated, via PayPal or GitHub Sponsors" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="支持本地开发者？" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="本软件完全免费，欢迎通过 PayPal 或 GitHub Sponsors 支持作者" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <HyperlinkButton Grid.Column="1" Content="Donate" Click="OnDonateClick" VerticalAlignment="Center" />
+                            <HyperlinkButton Grid.Column="1" Content="捐赠" Click="OnDonateClick" VerticalAlignment="Center" />
                         </Grid>
                     </StackPanel>
                 </Border>
                 <Expander Margin="0,12,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="OnContributorsExpanding">
                     <Expander.Header>
                         <StackPanel Margin="0,12,0,12">
-                            <TextBlock Text="Contributors" Style="{StaticResource RowTitleStyle}" />
-                            <TextBlock Text="The people who have helped build LGTV Companion" Style="{StaticResource RowDescriptionStyle}" />
+                            <TextBlock Text="贡献者" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="参与构建 LGTV Companion 的贡献者" Style="{StaticResource RowDescriptionStyle}" />
                         </StackPanel>
                     </Expander.Header>
                     <StackPanel Spacing="8">
                         <ProgressRing x:Name="ContributorsProgress" IsActive="False" Visibility="Collapsed" Width="24" Height="24" HorizontalAlignment="Left" />
                         <VariableSizedWrapGrid x:Name="ContributorsGrid" Orientation="Horizontal" ItemWidth="200" ItemHeight="44" />
-                        <HyperlinkButton Content="View all on GitHub" NavigateUri="https://github.com/JPersson77/LGTVCompanion/graphs/contributors" Padding="0" />
+                        <HyperlinkButton Content="在 GitHub 上查看全部" NavigateUri="https://github.com/JPersson77/LGTVCompanion/graphs/contributors" Padding="0" />
                     </StackPanel>
                 </Expander>
             </StackPanel>

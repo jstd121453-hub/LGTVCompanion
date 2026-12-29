@@ -40,30 +40,30 @@
                 <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
             </NavigationView.Resources>
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="Devices" Tag="devices">
+                <NavigationViewItem Content="设备" Tag="devices">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE7F4;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="General" Tag="general">
+                <NavigationViewItem Content="常规" Tag="general">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE713;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="User idle mode" Tag="idle">
+                <NavigationViewItem Content="用户空闲模式" Tag="idle">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE708;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Multi-monitor" Tag="topology">
+                <NavigationViewItem Content="多显示器" Tag="topology">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE975;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Remote streaming" Tag="streaming">
+                <NavigationViewItem Content="远程串流" Tag="streaming">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xEC15;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Scripting &amp; API" Tag="scripting">
+                <NavigationViewItem Content="脚本与 API" Tag="scripting">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE943;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Logs" Tag="logs">
+                <NavigationViewItem Content="日志" Tag="logs">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE8A5;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="About" Tag="about">
+                <NavigationViewItem Content="关于" Tag="about">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE946;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
@@ -104,8 +104,8 @@
                                 </Grid>
                                 <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap"
                                            Style="{StaticResource BodyStrongTextBlockStyle}" Foreground="White"
-                                           Text="A new version is available." />
-                                <Button Grid.Column="2" Content="Update" Click="OnUpdateClick" VerticalAlignment="Center">
+                                           Text="发现新版本。" />
+                                <Button Grid.Column="2" Content="更新" Click="OnUpdateClick" VerticalAlignment="Center">
                                     <Button.Resources>
                                         <SolidColorBrush x:Key="ButtonBackground" Color="White" />
                                         <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE8F1FB" />
@@ -120,7 +120,7 @@
                                 </Button>
                                 <Button Grid.Column="3" Click="OnUpdateBarCloseClick" VerticalAlignment="Center"
                                         Width="32" Height="32" Padding="0"
-                                        AutomationProperties.Name="Close" ToolTipService.ToolTip="Close">
+                                        AutomationProperties.Name="关闭" ToolTipService.ToolTip="关闭">
                                     <FontIcon Glyph="&#xE8BB;" FontSize="12" />
                                     <Button.Resources>
                                         <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
@@ -155,12 +155,12 @@
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Glyph="&#xE946;" Foreground="{ThemeResource AccentFillColorDefaultBrush}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap">
-                                    <Run x:Name="ChangesTitle" FontWeight="SemiBold" Text="You have changes that aren't applied yet." />
-                                    <Run x:Name="ChangesMessage" Text="Applying restarts the LGTV Companion service." />
+                                    <Run x:Name="ChangesTitle" FontWeight="SemiBold" Text="你有尚未应用的更改。" />
+                                    <Run x:Name="ChangesMessage" Text="应用后将重启 LGTV Companion 服务。" />
                                 </TextBlock>
                                 <ProgressRing x:Name="ApplyProgress" Grid.Column="2" IsActive="False" Width="20" Height="20" VerticalAlignment="Center" />
-                                <Button x:Name="DiscardButton" Grid.Column="3" Content="Discard" Click="OnDiscardClick" />
-                                <Button x:Name="ApplyButton" Grid.Column="4" Content="Apply" Style="{StaticResource AccentButtonStyle}" Click="OnApplyClick" />
+                                <Button x:Name="DiscardButton" Grid.Column="3" Content="放弃" Click="OnDiscardClick" />
+                                <Button x:Name="ApplyButton" Grid.Column="4" Content="应用" Style="{StaticResource AccentButtonStyle}" Click="OnApplyClick" />
                             </Grid>
                         </Border>
                     </StackPanel>

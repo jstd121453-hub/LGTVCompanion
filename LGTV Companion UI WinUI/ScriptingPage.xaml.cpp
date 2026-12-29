@@ -46,6 +46,6 @@ namespace winrt::LGTVCompanionUI::implementation
 	}
 	void ScriptingPage::OnHelpClick(IInspectable const& sender, RoutedEventArgs const&)
 	{
-		helpers::ShowHelp(sender, L"External API", strings::HelpExternalApi);
+		helpers::ShowHelp(sender, L"外部 API", strings::HelpExternalApi);
 	}
 }

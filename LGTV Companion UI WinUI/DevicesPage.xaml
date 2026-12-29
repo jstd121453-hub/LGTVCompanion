@@ -25,14 +25,14 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="Devices" Style="{StaticResource PageTitleStyle}" />
-                    <Button Grid.Column="1" Content="Add manually" VerticalAlignment="Top" Click="OnAddClick" />
-                    <Button Grid.Column="2" Content="Scan for devices" VerticalAlignment="Top" Style="{StaticResource AccentButtonStyle}" Click="OnScanClick" />
-                    <Button Grid.Column="3" VerticalAlignment="Top" Height="32" ToolTipService.ToolTip="More" AutomationProperties.Name="More">
+                    <TextBlock Text="设备" Style="{StaticResource PageTitleStyle}" />
+                    <Button Grid.Column="1" Content="手动添加" VerticalAlignment="Top" Click="OnAddClick" />
+                    <Button Grid.Column="2" Content="扫描设备" VerticalAlignment="Top" Style="{StaticResource AccentButtonStyle}" Click="OnScanClick" />
+                    <Button Grid.Column="3" VerticalAlignment="Top" Height="32" ToolTipService.ToolTip="更多" AutomationProperties.Name="更多">
                         <FontIcon Glyph="&#xE712;" FontSize="16" />
                         <Button.Flyout>
                             <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                <MenuFlyoutItem x:Name="RemoveAllItem" Text="Remove all devices" Click="OnRemoveAllClick">
+                                <MenuFlyoutItem x:Name="RemoveAllItem" Text="移除所有设备" Click="OnRemoveAllClick">
                                     <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74D;" /></MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                             </MenuFlyout>
@@ -40,7 +40,7 @@
                     </Button>
                 </Grid>
 
-                <TextBlock Text="LG webOS TVs and displays that LGTV Companion knows about. Open a device to change its settings."
+                <TextBlock Text="LGTV Companion 已管理的 LG webOS 电视和显示器。点击设备卡片即可修改其设置。"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
 
                 <StackPanel x:Name="DeviceList" Spacing="8" Margin="0,16,0,0" />
@@ -48,8 +48,8 @@
                 <Border x:Name="EmptyCard" Style="{StaticResource CardStyle}" Padding="16,24,16,24" Visibility="Collapsed">
                     <StackPanel HorizontalAlignment="Center" Spacing="4">
                         <FontIcon Glyph="&#xE7F4;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="No devices yet" Style="{StaticResource BodyStrongTextBlockStyle}" HorizontalAlignment="Center" />
-                        <TextBlock Text="Scan for devices, or add one manually." Style="{StaticResource RowDescriptionStyle}" HorizontalAlignment="Center" />
+                        <TextBlock Text="暂无设备" Style="{StaticResource BodyStrongTextBlockStyle}" HorizontalAlignment="Center" />
+                        <TextBlock Text="请扫描设备或手动添加。" Style="{StaticResource RowDescriptionStyle}" HorizontalAlignment="Center" />
                     </StackPanel>
                 </Border>
 
@@ -60,15 +60,15 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Pair a TV or display" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock Text="Scan finds the webOS devices that Windows already knows on your network. You'll be asked to accept the pairing prompt on the TV the first time it is controlled."
+                            <TextBlock Text="配对电视或显示器" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="扫描会查找 Windows 在局域网中已发现的 webOS 设备。首次控制设备时，需要在电视上确认配对提示。"
                                        Style="{StaticResource RowDescriptionStyle}" />
                         </StackPanel>
-                        <HyperlinkButton Grid.Column="1" Content="Configuration guide" VerticalAlignment="Center" Click="OnGuideClick" />
+                        <HyperlinkButton Grid.Column="1" Content="配置指南" VerticalAlignment="Center" Click="OnGuideClick" />
                     </Grid>
                 </Border>
 
-                <HyperlinkButton Content="Support your local Software Developer?" HorizontalAlignment="Right" Margin="0,8,0,0" Click="OnDonateClick" />
+                <HyperlinkButton Content="支持本地开发者？" HorizontalAlignment="Right" Margin="0,8,0,0" Click="OnDonateClick" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

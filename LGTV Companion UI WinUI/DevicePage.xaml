@@ -26,7 +26,7 @@
                 </BreadcrumbBar>
 
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}" Margin="0,4,0,4">
-                    <TextBlock Text="Device information" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="设备信息" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
@@ -36,11 +36,11 @@
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Friendly name" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="显示名称" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run x:Name="NameHint" Text="The name shown in the app, choose wisely." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="device" Click="OnHelpClick" AutomationProperties.Name="Learn more about Device" /></InlineUIContainer>
+                                        <Run x:Name="NameHint" Text="在应用中显示的名称，请谨慎选择。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="device" Click="OnHelpClick" AutomationProperties.Name="了解更多关于设备的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
@@ -53,9 +53,9 @@
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="IP address" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="The TV's address on the local network" Style="{StaticResource RowDescriptionStyle}" />
-                                <TextBlock x:Name="IpError" Text="The IP address is invalid" Style="{StaticResource RowDescriptionStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+                                <TextBlock Text="IP 地址" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="电视在局域网中的 IP 地址" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock x:Name="IpError" Text="IP 地址无效" Style="{StaticResource RowDescriptionStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
                             </StackPanel>
                             <TextBox x:Name="IpBox" Grid.Column="1" VerticalAlignment="Center" TextChanged="OnTextChanged" />
                         </Grid>
@@ -66,8 +66,8 @@
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="MAC addresses" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="Used for Wake-on-LAN. One per line, e.g. wired and Wi-Fi" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="MAC 地址" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="用于网络唤醒（WOL）。每行一个，例如有线和 Wi-Fi" Style="{StaticResource RowDescriptionStyle}" />
                                 <TextBlock x:Name="MacError" Style="{StaticResource RowDescriptionStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
                             </StackPanel>
                             <TextBox x:Name="MacBox" Grid.Column="1" VerticalAlignment="Center" AcceptsReturn="True" MinHeight="56" FontFamily="Consolas" TextChanged="OnTextChanged" />
@@ -76,9 +76,9 @@
                 </Border>
 
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Wake-on-LAN" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="网络唤醒 (Wake-on-LAN)" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
-                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="Wake-on-LAN">
+                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="网络唤醒">
                     <Expander.Header>
                         <Grid Style="{StaticResource ExpanderHeaderStyle}">
                             <Grid.ColumnDefinitions>
@@ -86,11 +86,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Send Wake-on-LAN packets to" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="将 Wake-on-LAN 数据包发送到" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
                                         <Run x:Name="WakeSummary" />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="network" Click="OnHelpClick" AutomationProperties.Name="Learn more about Wake-on-LAN" /></InlineUIContainer>
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="network" Click="OnHelpClick" AutomationProperties.Name="了解更多关于网络唤醒的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
@@ -98,11 +98,11 @@
                     </Expander.Header>
                     <StackPanel>
                         <StackPanel Padding="36,12,16,12">
-                            <RadioButtons x:Name="WakeMethod" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="Send Wake-on-LAN packets to">
-                                <RadioButton Content="Automatic (recommended)" />
-                                <RadioButton Content="Broadcast (255.255.255.255)" />
-                                <RadioButton Content="TV's IP address" />
-                                <RadioButton Content="Subnet broadcast (IP and subnet mask)" />
+                            <RadioButtons x:Name="WakeMethod" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="将 Wake-on-LAN 数据包发送到">
+                                <RadioButton Content="自动（推荐）" />
+                                <RadioButton Content="广播地址 (255.255.255.255)" />
+                                <RadioButton Content="电视 IP 地址" />
+                                <RadioButton Content="子网广播（IP 与子网掩码）" />
                             </RadioButtons>
                         </StackPanel>
                         <Border Style="{StaticResource RowDividerStyle}" />
@@ -112,10 +112,10 @@
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Subnet mask" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="Only used with subnet broadcast. Otherwise detected automatically" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="子网掩码" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="仅在使用子网广播时生效，其他情况自动检测" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <TextBox x:Name="SubnetBox" Grid.Column="1" VerticalAlignment="Center" TextChanged="OnTextChanged" AutomationProperties.Name="Subnet mask" />
+                            <TextBox x:Name="SubnetBox" Grid.Column="1" VerticalAlignment="Center" TextChanged="OnTextChanged" AutomationProperties.Name="子网掩码" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource SubRowStyle}">
@@ -123,16 +123,16 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Network adapter for Wake-on-LAN" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
-                            <ComboBox x:Name="AdapterCombo" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="Network adapter for Wake-on-LAN" />
+                            <TextBlock Text="用于 Wake-on-LAN 的网卡" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
+                            <ComboBox x:Name="AdapterCombo" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="用于 Wake-on-LAN 的网卡" />
                         </Grid>
                     </StackPanel>
                 </Expander>
 
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Connection" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="连接" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
-                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="Connection">
+                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="连接">
                     <Expander.Header>
                         <Grid Style="{StaticResource ExpanderHeaderStyle}">
                             <Grid.ColumnDefinitions>
@@ -140,18 +140,18 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Keep connection open" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="保持连接打开" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="Makes commands faster. Use keep-alive if the connection drops while the TV is idle." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="connection" Click="OnHelpClick" AutomationProperties.Name="Learn more about Connection" /></InlineUIContainer>
+                                        <Run Text="可加快命令响应速度。如果电视空闲时连接断开，请开启保活。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="connection" Click="OnHelpClick" AutomationProperties.Name="了解更多关于连接的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
-                            <ComboBox x:Name="PersistenceCombo" Grid.Column="1" MinWidth="220" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="Persistence">
-                                <ComboBoxItem Content="Connect for each command" />
-                                <ComboBoxItem Content="Keep open" />    
-                                <ComboBoxItem Content="Keep open with keep-alive" />
+                            <ComboBox x:Name="PersistenceCombo" Grid.Column="1" MinWidth="220" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="连接保持">
+                                <ComboBoxItem Content="每次命令时连接" />
+                                <ComboBoxItem Content="保持连接" />    
+                                <ComboBoxItem Content="保持连接并保活" />
                             </ComboBox>
                         </Grid>
                     </Expander.Header>
@@ -161,19 +161,19 @@
                                 <ColumnDefinition Width="320" />
                             </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Firmware" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="固件版本" Style="{StaticResource RowTitleStyle}" />
                         </StackPanel>
-                        <ComboBox x:Name="FirmwareCombo" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="Firmware">
-                            <ComboBoxItem Content="2023+ (SSL)" />
-                            <ComboBoxItem Content="2022 or older" />
+                        <ComboBox x:Name="FirmwareCombo" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="固件版本">
+                            <ComboBoxItem Content="2023 及更新 (SSL)" />
+                            <ComboBoxItem Content="2022 或更早" />
                         </ComboBox>
                     </Grid>
                 </Expander>
 
                 <StackPanel Style="{StaticResource SectionHeaderPanelStyle}">
-                    <TextBlock Text="Source input" Style="{StaticResource SectionHeaderTextStyle}" />
+                    <TextBlock Text="输入源" Style="{StaticResource SectionHeaderTextStyle}" />
                 </StackPanel>
-                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="Source input">
+                <Expander Style="{StaticResource SettingsExpanderStyle}" AutomationProperties.Name="输入源">
                     <Expander.Header>
                         <Grid Style="{StaticResource ExpanderHeaderStyle}">
                             <Grid.ColumnDefinitions>
@@ -181,15 +181,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="HDMI input for PC" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="电脑连接的 HDMI 输入" Style="{StaticResource RowTitleStyle}" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="The HDMI input of the TV that this PC is connected to." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="source" Click="OnHelpClick" AutomationProperties.Name="Learn more about Source input" /></InlineUIContainer>
+                                        <Run Text="本电脑连接到电视的 HDMI 接口。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="source" Click="OnHelpClick" AutomationProperties.Name="了解更多关于输入源的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
-                            <ComboBox x:Name="HdmiCombo" Grid.Column="1" MinWidth="140" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="HDMI input for PC">
+                            <ComboBox x:Name="HdmiCombo" Grid.Column="1" MinWidth="140" VerticalAlignment="Center" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="电脑连接的 HDMI 输入">
                                 <ComboBoxItem Content="HDMI 1" />
                                 <ComboBoxItem Content="HDMI 2" />
                                 <ComboBoxItem Content="HDMI 3" />
@@ -204,10 +204,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Don't power off when the TV is used for other things" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="e.g. Netflix or cable TV on another input" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="电视用于其他用途时不关机" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="例如正在看 Netflix 或切换到其他输入源时" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <ToggleSwitch x:Name="CheckInputSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="Don't power off when the TV is used for other things" />
+                            <ToggleSwitch x:Name="CheckInputSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="电视用于其他用途时不关机" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource SubRowStyle}">
@@ -215,8 +215,8 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Switch to the PC's HDMI input when powering on" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
-                            <ToggleSwitch x:Name="SetInputSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="Switch to the PC's HDMI input when powering on" />
+                            <TextBlock Text="开机时自动切换到电脑的 HDMI 输入" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
+                            <ToggleSwitch x:Name="SetInputSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="开机时自动切换到电脑的 HDMI 输入" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource SubRowStyle}" Padding="56,12,16,12">
@@ -224,17 +224,17 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Delay before switching (seconds)" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
-                            <NumberBox x:Name="DelayBox" Grid.Column="1" MinWidth="140" Minimum="0" Maximum="30" SmallChange="1" SpinButtonPlacementMode="Inline" VerticalAlignment="Center" ValueChanged="OnNumberChanged" AutomationProperties.Name="Delay before switching (seconds)" />
+                            <TextBlock Text="切换前延迟（秒）" Style="{StaticResource RowTitleStyle}" VerticalAlignment="Center" />
+                            <NumberBox x:Name="DelayBox" Grid.Column="1" MinWidth="140" Minimum="0" Maximum="30" SmallChange="1" SpinButtonPlacementMode="Inline" VerticalAlignment="Center" ValueChanged="OnNumberChanged" AutomationProperties.Name="切换前延迟（秒）" />
                         </Grid>
                     </StackPanel>
                 </Expander>
 
                 <Grid Margin="0,8,0,0">
-                    <Button HorizontalAlignment="Right" Margin="0,8,0,0" Click="OnRemoveClick" AutomationProperties.Name="Remove device">
+                    <Button HorizontalAlignment="Right" Margin="0,8,0,0" Click="OnRemoveClick" AutomationProperties.Name="移除设备">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE74D;" FontSize="16" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
-                            <TextBlock Text="Remove device" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                            <TextBlock Text="移除设备" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                         </StackPanel>
                     </Button>
                 </Grid>

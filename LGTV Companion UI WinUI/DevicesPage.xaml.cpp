@@ -95,7 +95,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		StackPanel text;
 		text.VerticalAlignment(VerticalAlignment::Center);
 		TextBlock name;
-		name.Text(device.name.empty() ? hstring(L"(no name)") : hstring(tools::widen(device.name)));
+		name.Text(device.name.empty() ? hstring(L"(未命名)") : hstring(tools::widen(device.name)));
 		name.Style(helpers::ResourceStyle(L"BodyStrongTextBlockStyle"));
 		name.FontSize(16);
 		name.TextTrimming(TextTrimming::CharacterEllipsis);
@@ -118,14 +118,14 @@ namespace winrt::LGTVCompanionUI::implementation
 		manage.Spacing(12);
 		manage.VerticalAlignment(VerticalAlignment::Center);
 		TextBlock manage_label;
-		manage_label.Text(L"Automatically manage");
+		manage_label.Text(L"自动管理");
 		manage_label.VerticalAlignment(VerticalAlignment::Center);
 		manage_label.Foreground(helpers::ResourceBrush(L"TextFillColorSecondaryBrush"));
 		manage.Children().Append(manage_label);
 		ToggleSwitch enabled;
 		enabled.Style(helpers::ResourceStyle(L"RowToggleStyle"));
 		enabled.IsOn(device.enabled);
-		Automation::AutomationProperties::SetName(enabled, L"Automatically manage this device");
+		Automation::AutomationProperties::SetName(enabled, L"自动管理此设备");
 		enabled.Toggled([weak, index](IInspectable const& sender, RoutedEventArgs const&)
 		{
 			auto self = weak.get();
@@ -160,9 +160,9 @@ namespace winrt::LGTVCompanionUI::implementation
 			actions.Children().Append(button);
 			action_buttons_.push_back(button);
 		};
-		addAction(L"Test", Action::Test);
-		addAction(L"Turn on", Action::TurnOn);
-		addAction(L"Turn off", Action::TurnOff);
+		addAction(L"测试", Action::Test);
+		addAction(L"开机", Action::TurnOn);
+		addAction(L"关机", Action::TurnOff);
 		if (wide_)
 			Grid::SetColumn(actions, 3);
 		else
@@ -183,8 +183,8 @@ namespace winrt::LGTVCompanionUI::implementation
 		chevron.Glyph(L"\xE76C");
 		chevron.FontSize(14);
 		open.Content(chevron);
-		ToolTipService::SetToolTip(open, box_value(L"Device settings"));
-		Automation::AutomationProperties::SetName(open, L"Device settings");
+		ToolTipService::SetToolTip(open, box_value(L"设备设置"));
+		Automation::AutomationProperties::SetName(open, L"设备设置");
 		weak_ref<TextBlock> weak_name = make_weak(name);
 		auto open_device = [index, weak_name]()
 		{
@@ -237,7 +237,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		for (auto const& button : action_buttons_)
 		{
 			button.IsEnabled(!dirty);
-			ToolTipService::SetToolTip(button, dirty ? box_value(L"Apply the changes first") : nullptr);
+			ToolTipService::SetToolTip(button, dirty ? box_value(L"请先应用更改") : nullptr);
 		}
 	}
 
@@ -249,19 +249,19 @@ namespace winrt::LGTVCompanionUI::implementation
 			co_return;
 		if (state.dirty)
 		{
-			co_await dialogs::MessageAsync(XamlRoot(), L"Information", L"Please apply unsaved changes before attempting to control the device");
+			co_await dialogs::MessageAsync(XamlRoot(), L"提示", L"控制设备前请先应用未保存的更改。");
 			co_return;
 		}
 		std::string id = state.prefs.devices_[index].id;
 		bool sent = true;
 		if (action == Action::Test)
 		{
-			if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Test device", strings::TestPrompt)))
+			if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"测试设备", strings::TestPrompt)))
 				co_return;
 			sent = ServiceClient::Get().PowerOff(id);
 			if (sent)
 			{
-				co_await dialogs::MessageAsync(XamlRoot(), L"Test device", L"Click OK to power on the device again.");
+				co_await dialogs::MessageAsync(XamlRoot(), L"测试设备", L"点击“确定”重新开启设备。");
 				sent = ServiceClient::Get().PowerOn(id);
 			}
 		}
@@ -270,7 +270,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		else
 			sent = ServiceClient::Get().PowerOff(id);
 		if (!sent)
-			co_await dialogs::MessageAsync(XamlRoot(), L"Error", L"Failed to connect to named pipe. Service may be stopped.");
+			co_await dialogs::MessageAsync(XamlRoot(), L"错误", L"无法连接到命名管道，后台服务可能已停止。");
 	}
 
 	fire_and_forget DevicesPage::OnAddClick(IInspectable const&, RoutedEventArgs const&)
@@ -281,12 +281,12 @@ namespace winrt::LGTVCompanionUI::implementation
 		panel.Spacing(12);
 		panel.Width(380);
 		TextBox name;
-		name.Header(box_value(L"Friendly name"));
+		name.Header(box_value(L"显示名称"));
 		TextBox ip;
-		ip.Header(box_value(L"IP address"));
+		ip.Header(box_value(L"IP 地址"));
 		ip.PlaceholderText(L"192.168.1.50");
 		TextBox macs;
-		macs.Header(box_value(L"MAC addresses (one per line)"));
+		macs.Header(box_value(L"MAC 地址（每行一个）"));
 		macs.AcceptsReturn(true);
 		macs.MinHeight(72);
 		macs.PlaceholderText(L"AA:BB:CC:DD:EE:FF");
@@ -301,7 +301,7 @@ namespace winrt::LGTVCompanionUI::implementation
 
 		for (;;)
 		{
-			auto result = co_await dialogs::ShowAsync(XamlRoot(), L"Add device", panel, L"Add", L"", L"Cancel");
+			auto result = co_await dialogs::ShowAsync(XamlRoot(), L"添加设备", panel, L"添加", L"", L"取消");
 			if (result != ContentDialogResult::Primary)
 				co_return;
 
@@ -310,11 +310,11 @@ namespace winrt::LGTVCompanionUI::implementation
 			device.name = tools::narrow(std::wstring(name.Text()));
 			device.ip = tools::narrow(std::wstring(ip.Text()));
 			if (!helpers::ParseMacAddresses(std::wstring(macs.Text()), device.mac_addresses, problem))
-				problem += L" Please correct before continuing.";
+				problem += L" 请修正后再继续。";
 			else if (!helpers::IsValidIp(std::wstring(ip.Text())))
-				problem = L"The IP address is invalid. Please correct before continuing.";
+				problem = L"IP 地址无效，请修正后再继续。";
 			else if (device.name.empty() || device.mac_addresses.empty())
-				problem = L"A name, an IP address and at least one MAC address are needed.";
+				problem = L"名称、IP 地址以及至少一个 MAC 地址均为必填项。";
 			if (!problem.empty())
 			{
 				error.Text(problem);
@@ -337,14 +337,14 @@ namespace winrt::LGTVCompanionUI::implementation
 		bool replace = true;
 		if (state.prefs.devices_.empty())
 		{
-			if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Scanning", strings::ScanPrompt, L"Scan", L"Cancel")))
+			if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"扫描设备", strings::ScanPrompt, L"扫描", L"取消")))
 				co_return;
 		}
 		else
 		{
 			std::wstring text = strings::ScanPrompt;
-			text += L"\n\nDo you want to replace the current devices with any discovered devices, or add them to the current list?";
-			int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"Scanning", hstring(text), L"Add", L"Replace", L"Cancel");
+			text += L"\n\n要用新发现的设备替换当前列表，还是添加到当前列表？";
+			int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"扫描设备", hstring(text), L"添加", L"替换", L"取消");
 			if (choice == 2)
 				co_return;
 			replace = choice == 1;
@@ -356,14 +356,14 @@ namespace winrt::LGTVCompanionUI::implementation
 			state.MarkDirty();
 			Rebuild();
 		}
-		std::wstring found = result.added == 1 ? L"1 new device found." : std::to_wstring(result.added) + L" new devices found.";
-		co_await dialogs::MessageAsync(XamlRoot(), L"Scan results", hstring(found));
+		std::wstring found = L"已发现 " + std::to_wstring(result.added) + L" 台新设备。";
+		co_await dialogs::MessageAsync(XamlRoot(), L"扫描结果", hstring(found));
 	}
 
 	fire_and_forget DevicesPage::OnRemoveAllClick(IInspectable const&, RoutedEventArgs const&)
 	{
 		auto strong = get_strong();
-		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Remove all devices", L"You are about to remove ALL devices.\n\nDo you want to continue?", L"Remove all", L"Cancel")))
+		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"移除所有设备", L"即将移除所有设备。\n\n确定要继续吗？", L"全部移除", L"取消")))
 			co_return;
 		AppState& state = AppState::Get();
 		state.prefs.devices_.clear();
@@ -381,7 +381,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	fire_and_forget DevicesPage::OnDonateClick(IInspectable const&, RoutedEventArgs const&)
 	{
 		auto strong = get_strong();
-		int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"Donate via PayPal or GitHub Sponsors?", strings::Donate, L"PayPal", L"GitHub Sponsors");
+		int choice = co_await dialogs::ChooseAsync(XamlRoot(), L"通过 PayPal 或 GitHub Sponsors 捐赠？", strings::Donate, L"PayPal", L"GitHub Sponsors");
 		if (choice == 0)
 			helpers::OpenLink(DONATELINK);
 		else if (choice == 1)

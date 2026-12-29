@@ -90,7 +90,7 @@
                 <Setter Property="IsTextSelectionEnabled" Value="False" />
             </Style>
             <Style x:Key="LearnMoreButtonStyle" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
-                <Setter Property="Content" Value="Learn more" />
+                <Setter Property="Content" Value="了解更多" />
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="Padding" Value="2,0,2,0" />
                 <Setter Property="BorderThickness" Value="0" />

@@ -32,20 +32,20 @@ namespace
 	std::wstring describeRules(Preferences::ProcessList const& item)
 	{
 		if (!item.process_control_disable_while_running)
-			return L"inactive";
+			return L"未启用";
 		std::wstring rules;
-		auto add = [&](wchar_t const* rule) { rules += rules.empty() ? L"only while " : L" and "; rules += rule; };
-		if (item.process_control_disable_while_running_foreground) add(L"in the foreground");
-		if (item.process_control_disable_while_running_fullscreen) add(L"fullscreen");
-		if (item.process_control_disable_while_running_display_lock) add(L"holding a display lock");
-		return rules.empty() ? L"while running" : rules;
+		auto add = [&](wchar_t const* rule) { rules += rules.empty() ? L"仅在" : L"且"; rules += rule; };
+		if (item.process_control_disable_while_running_foreground) add(L"位于前台");
+		if (item.process_control_disable_while_running_fullscreen) add(L"全屏");
+		if (item.process_control_disable_while_running_display_lock) add(L"阻止息屏");
+		return rules.empty() ? L"运行时" : rules + L"时";
 	}
 	// The summary of the collapsed process control card
 	std::wstring describeProgramCount(size_t count)
 	{
 		if (count == 0)
-			return L"No programs have been added yet.";
-		return count == 1 ? L"1 program is configured." : std::to_wstring(count) + L" programs are configured.";
+			return L"尚未添加任何程序。";
+		return L"已配置 " + std::to_wstring(count) + L" 个程序。";
 	}
 	// Lets the user pick an executable. Returns its full path, or empty.
 	std::wstring browseForExecutable(HWND owner)
@@ -54,7 +54,7 @@ namespace
 		com_ptr<IFileOpenDialog> dialog;
 		if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(dialog.put()))))
 			return result;
-		COMDLG_FILTERSPEC filters[] = { { L"Executable files", L"*.exe" }, { L"All files", L"*.*" } };
+		COMDLG_FILTERSPEC filters[] = { { L"可执行文件", L"*.exe" }, { L"所有文件", L"*.*" } };
 		dialog->SetFileTypes(2, filters);
 		DWORD options = 0;
 		dialog->GetOptions(&options);
@@ -118,23 +118,23 @@ namespace winrt::LGTVCompanionUI::implementation
 		// the collapsed cards say what is turned on
 		std::wstring exceptions;
 		if (FullscreenSwitch().IsOn())
-			exceptions = L"an application is fullscreen";
+			exceptions = L"有全屏应用运行";
 		if (video)
 		{
 			if (!exceptions.empty())
-				exceptions += L" or ";
-			exceptions += L"a web browser plays a video";
+				exceptions += L"或";
+			exceptions += L"浏览器播放视频";
 			// with both limits, either one is enough (the daemon checks them one after the other)
 			bool foreground = VideoForegroundSwitch().IsOn(), fullscreen = VideoFullscreenSwitch().IsOn();
 			if (foreground && fullscreen)
-				exceptions += L" in the foreground or fullscreen";
+				exceptions += L"（前台或全屏）";
 			else if (foreground)
-				exceptions += L" in the foreground";
+				exceptions += L"（仅前台）";
 			else if (fullscreen)
-				exceptions += L" fullscreen";
+				exceptions += L"（仅全屏）";
 		}
-		ExceptionsSummary().Text(exceptions.empty() ? hstring(L"No exceptions: the screen is blanked whenever the PC is idle.")
-			: hstring(L"The screen stays on while " + exceptions + L"."));
+		ExceptionsSummary().Text(exceptions.empty() ? hstring(L"无例外：只要电脑空闲就会黑屏。")
+			: hstring(L"当" + exceptions + L"时保持屏幕常亮。"));
 		ProcessSummary().Text(hstring(describeProgramCount(AppState::Get().prefs.user_idle_mode_process_control_list_.size())));
 		AddProgramButton().IsEnabled(ProcessSwitch().IsOn());
 		ProcessList().Opacity(ProcessSwitch().IsOn() ? 1.0 : 0.5);
@@ -218,7 +218,7 @@ namespace winrt::LGTVCompanionUI::implementation
 			row.Children().Append(text);
 
 			Button edit;
-			edit.Content(box_value(L"Edit"));
+			edit.Content(box_value(L"编辑"));
 			edit.VerticalAlignment(VerticalAlignment::Center);
 			edit.Click([weak, i](IInspectable const&, RoutedEventArgs const&)
 			{
@@ -235,8 +235,8 @@ namespace winrt::LGTVCompanionUI::implementation
 			bin.Foreground(helpers::ResourceBrush(L"SystemFillColorCriticalBrush"));
 			remove.Content(bin);
 			remove.VerticalAlignment(VerticalAlignment::Center);
-			ToolTipService::SetToolTip(remove, box_value(L"Delete"));
-			Automation::AutomationProperties::SetName(remove, L"Delete");
+			ToolTipService::SetToolTip(remove, box_value(L"删除"));
+			Automation::AutomationProperties::SetName(remove, L"删除");
 			remove.Click([weak, i](IInspectable const&, RoutedEventArgs const&)
 			{
 				if (auto self = weak.get())
@@ -269,7 +269,7 @@ namespace winrt::LGTVCompanionUI::implementation
 		panel.Spacing(8);
 		panel.Width(420);
 		TextBox name;
-		name.Header(box_value(L"Display name"));
+		name.Header(box_value(L"显示名称"));
 		name.Text(item.friendly_name);
 		panel.Children().Append(name);
 
@@ -281,12 +281,12 @@ namespace winrt::LGTVCompanionUI::implementation
 		executable_row.ColumnDefinitions().Append(wide);
 		executable_row.ColumnDefinitions().Append(narrow);
 		TextBox executable;
-		executable.Header(box_value(L"Process executable"));
+		executable.Header(box_value(L"进程可执行文件名"));
 		executable.PlaceholderText(L"player.exe");
 		executable.Text(item.binary);
 		executable_row.Children().Append(executable);
 		Button browse;
-		browse.Content(box_value(L"Browse"));
+		browse.Content(box_value(L"浏览"));
 		browse.VerticalAlignment(VerticalAlignment::Bottom);
 		browse.Click([name, executable](IInspectable const&, RoutedEventArgs const&)
 		{
@@ -301,20 +301,20 @@ namespace winrt::LGTVCompanionUI::implementation
 		executable_row.Children().Append(browse);
 		panel.Children().Append(executable_row);
 		TextBlock wildcards;
-		wildcards.Text(L"Wildcards (*) are allowed in executable names, e.g. *player*.exe.");
+		wildcards.Text(L"文件名支持通配符 (*)，例如 *player*.exe。");
 		wildcards.Style(helpers::ResourceStyle(L"RowDescriptionStyle"));
 		wildcards.Margin({ 0, -4, 0, 0 });	// closer to the box it is about than the panel spacing
 		panel.Children().Append(wildcards);
 
 		CheckBox running, foreground, fullscreen, display_lock;
-		running.Content(box_value(L"Never blank the screen while this program is running"));
+		running.Content(box_value(L"此程序运行时从不黑屏"));
 		running.Margin({ 0, 8, 0, 0 });
 		TextBlock conditions;
-		conditions.Text(L"Only when the program also:");
+		conditions.Text(L"仅当该程序同时满足：");
 		conditions.Margin({ 28, 0, 0, 0 });
-		foreground.Content(box_value(L"is in the foreground"));
-		fullscreen.Content(box_value(L"is fullscreen"));
-		display_lock.Content(box_value(L"keeps the display on (most media players do while playing)"));
+		foreground.Content(box_value(L"位于前台"));
+		fullscreen.Content(box_value(L"处于全屏"));
+		display_lock.Content(box_value(L"阻止息屏（大多数播放器播放时会启用）"));
 		running.IsChecked(item.process_control_disable_while_running);
 		foreground.IsChecked(item.process_control_disable_while_running_foreground);
 		fullscreen.IsChecked(item.process_control_disable_while_running_fullscreen);
@@ -346,7 +346,7 @@ namespace winrt::LGTVCompanionUI::implementation
 
 		for (;;)
 		{
-			auto result = co_await dialogs::ShowAsync(XamlRoot(), adding ? L"Add to process control" : L"Edit process control", panel, adding ? L"Add" : L"Change", L"", L"Cancel");
+			auto result = co_await dialogs::ShowAsync(XamlRoot(), adding ? L"添加到进程控制" : L"编辑进程控制", panel, adding ? L"添加" : L"保存", L"", L"取消");
 			if (result != ContentDialogResult::Primary)
 				co_return;
 
@@ -360,11 +360,11 @@ namespace winrt::LGTVCompanionUI::implementation
 			auto& list = state.prefs.user_idle_mode_process_control_list_;
 			std::wstring problem;
 			if (item.friendly_name.empty() || item.binary.empty())
-				problem = L"Enter both a display name and an executable name.";
+				problem = L"请同时填写显示名称和可执行文件名。";
 			else
 				for (int i = 0; i < (int)list.size(); i++)
 					if (i != index && list[i].friendly_name == item.friendly_name)
-						problem = L"There already is a program with this display name.";
+						problem = L"已存在同名的程序。";
 			if (!problem.empty())
 			{
 				error.Text(problem);
@@ -388,8 +388,8 @@ namespace winrt::LGTVCompanionUI::implementation
 		auto& list = state.prefs.user_idle_mode_process_control_list_;
 		if (index < 0 || index >= (int)list.size())
 			co_return;
-		std::wstring text = L"Do you want to delete '" + list[index].friendly_name + L"' from process control?";
-		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Delete item", hstring(text), L"Delete", L"Cancel")))
+		std::wstring text = L"确定要从进程控制中删除“" + list[index].friendly_name + L"”吗？";
+		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"删除项目", hstring(text), L"删除", L"取消")))
 			co_return;
 		if (index < (int)list.size())
 		{
@@ -435,8 +435,8 @@ namespace winrt::LGTVCompanionUI::implementation
 			remove.BorderThickness({ 0, 0, 0, 0 });
 			remove.Background(Media::SolidColorBrush(Microsoft::UI::Colors::Transparent()));
 			remove.VerticalAlignment(VerticalAlignment::Center);
-			ToolTipService::SetToolTip(remove, box_value(L"Remove"));
-			Automation::AutomationProperties::SetName(remove, hstring(L"Remove " + tools::keyNameFromCode(key)));
+			ToolTipService::SetToolTip(remove, box_value(L"移除"));
+			Automation::AutomationProperties::SetName(remove, hstring(L"移除 " + tools::keyNameFromCode(key)));
 			remove.Click([weak, key](IInspectable const&, RoutedEventArgs const&)
 			{
 				auto self = weak.get();
@@ -458,7 +458,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	void UserIdlePage::SetKeyCapture(bool pending)
 	{
 		key_capture_pending_ = pending;
-		AddKeyButton().Content(box_value(pending ? L"Press a key..." : L"Add key"));
+		AddKeyButton().Content(box_value(pending ? L"请按任意键..." : L"添加按键"));
 	}
 	void UserIdlePage::OnAddKeyClick(IInspectable const&, RoutedEventArgs const&)
 	{
@@ -488,12 +488,12 @@ namespace winrt::LGTVCompanionUI::implementation
 	{
 		hstring topic = unbox_value_or<hstring>(sender.as<FrameworkElement>().Tag(), L"");
 		if (topic == L"process")
-			helpers::ShowHelp(sender, L"Process control", strings::HelpProcessControl);
+			helpers::ShowHelp(sender, L"进程控制", strings::HelpProcessControl);
 		else if (topic == L"exceptions")
-			helpers::ShowHelp(sender, L"Never blank the screen when", strings::HelpBlankingExceptions);
+			helpers::ShowHelp(sender, L"以下情况从不黑屏", strings::HelpBlankingExceptions);
 		else if (topic == L"keys")
-			helpers::ShowHelp(sender, L"Ignored keys", strings::HelpIgnoredKeys);
+			helpers::ShowHelp(sender, L"忽略按键", strings::HelpIgnoredKeys);
 		else
-			helpers::ShowHelp(sender, L"User idle mode", strings::HelpUserIdle);
+			helpers::ShowHelp(sender, L"用户空闲模式", strings::HelpUserIdle);
 	}
 }

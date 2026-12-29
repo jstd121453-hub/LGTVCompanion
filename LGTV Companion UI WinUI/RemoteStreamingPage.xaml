@@ -18,9 +18,9 @@
                     </TransitionCollection>
                 </StackPanel.ChildrenTransitions>
                 <StackPanel Style="{StaticResource PageTitlePanelStyle}">
-                    <TextBlock Text="Remote streaming" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="远程串流" Style="{StaticResource PageTitleTextStyle}" />
                 </StackPanel>
-                <TextBlock Text="Power off or blank the TVs while this PC streams games or its desktop to another device, and bring them back when the stream ends." Style="{StaticResource PageDescriptionStyle}" />
+                <TextBlock Text="当此电脑向其他设备串流游戏或桌面时，自动关闭或黑屏电视；串流结束后自动恢复。" Style="{StaticResource PageDescriptionStyle}" />
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -29,15 +29,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Turn off the TVs while streaming" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="串流时关闭电视" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="Works with Sunshine, Apollo, Vibepollo, NVIDIA GameStream (Moonlight), Steam Link and Remote Desktop." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="streaming" Click="OnHelpClick" AutomationProperties.Name="Learn more about Remote streaming" /></InlineUIContainer>
+                                        <Run Text="支持 Sunshine、Apollo、Vibepollo、NVIDIA GameStream (Moonlight)、Steam Link 和远程桌面 (RDP)。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="streaming" Click="OnHelpClick" AutomationProperties.Name="了解更多关于远程串流的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
-                            <ToggleSwitch x:Name="SupportSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="Turn off the TVs while streaming" />
+                            <ToggleSwitch x:Name="SupportSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="串流时关闭电视" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource SubRowStyle}">
@@ -46,12 +46,12 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="While streaming" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="Turn the TVs off, or keep them on with a blanked screen." Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="串流期间" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="关闭电视，或保持开机但关闭屏幕显示。" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <ComboBox x:Name="ModeCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="While streaming">
-                                <ComboBoxItem Content="Turn off" />
-                                <ComboBoxItem Content="Blank the screen" />
+                            <ComboBox x:Name="ModeCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="串流期间">
+                                <ComboBoxItem Content="关闭电视" />
+                                <ComboBoxItem Content="仅黑屏" />
                             </ComboBox>
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
@@ -61,13 +61,13 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="When a stream ends" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="What the TVs do after the stream, if they were turned off." Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="串流结束后" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="如果串流期间关闭了电视，结束后如何处理。" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <ComboBox x:Name="EndCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="When a stream ends">
-                                <ComboBoxItem Content="Turn on" />
-                                <ComboBoxItem Content="Keep off" />
-                                <ComboBoxItem Content="Restore" />
+                            <ComboBox x:Name="EndCombo" Grid.Column="1" Style="{StaticResource RowComboStyle}" SelectionChanged="OnSelectionChanged" AutomationProperties.Name="串流结束后">
+                                <ComboBoxItem Content="开启电视" />
+                                <ComboBoxItem Content="保持关闭" />
+                                <ComboBoxItem Content="恢复原状" />
                             </ComboBox>
                         </Grid>
                     </StackPanel>

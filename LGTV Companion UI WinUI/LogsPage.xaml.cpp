@@ -113,7 +113,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	void LogsPage::LoadDaemon(bool follow)
 	{
 		ServiceClient::DaemonStatus status = ServiceClient::ReadDaemon();
-		DaemonStateText().Text(status.running ? L"Running in your Windows session." : L"Not running. User idle mode, multi-monitor and remote streaming need it.");
+		DaemonStateText().Text(status.running ? L"正在你的 Windows 会话中运行。" : L"未运行。用户空闲模式、多显示器和远程串流需要此守护进程。");
 		DaemonIdlePanel().Visibility(AppState::Get().prefs.user_idle_mode_ ? Visibility::Visible : Visibility::Collapsed);
 		DaemonIdleText().Text(status.running && !status.idle_seconds.empty() ? hstring(status.idle_seconds) : hstring(L"-"));
 		if (status.log == daemon_log_)
@@ -187,11 +187,11 @@ namespace winrt::LGTVCompanionUI::implementation
 	fire_and_forget LogsPage::OnClearClick(IInspectable const&, RoutedEventArgs const&)
 	{
 		auto strong = get_strong();
-		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"Clear the log?", hstring(L"All entries in " + logPath() + L" will be deleted."), L"Clear", L"Cancel")))
+		if (!(co_await dialogs::ConfirmAsync(XamlRoot(), L"确定清空日志吗？", hstring(logPath() + L" 中的所有记录将被删除。"), L"清空", L"取消")))
 			co_return;
 		if (!ServiceClient::Get().ClearLog())
 		{
-			co_await dialogs::MessageAsync(XamlRoot(), L"Couldn't clear the log", L"The LGTV Companion service didn't respond. It may be stopped.");
+			co_await dialogs::MessageAsync(XamlRoot(), L"无法清空日志", L"LGTV Companion 服务未响应，可能已停止运行。");
 			co_return;
 		}
 		Sleep(200);	// give the service a moment to clear the file
@@ -204,6 +204,6 @@ namespace winrt::LGTVCompanionUI::implementation
 	}
 	void LogsPage::OnHelpClick(IInspectable const& sender, RoutedEventArgs const&)
 	{
-		helpers::ShowHelp(sender, L"Logs", strings::HelpLogging);
+		helpers::ShowHelp(sender, L"日志", strings::HelpLogging);
 	}
 }

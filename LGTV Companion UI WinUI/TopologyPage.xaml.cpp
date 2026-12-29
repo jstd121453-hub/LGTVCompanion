@@ -41,11 +41,11 @@ namespace winrt::LGTVCompanionUI::implementation
 			if (!device.uniqueDeviceKey.empty())
 				matched++;
 		if (devices.empty())
-			StatusText().Text(L"No devices yet. Add them on the Devices page first.");
+			StatusText().Text(L"暂无设备，请先在“设备”页面添加。");
 		else if (matched == 0)
-			StatusText().Text(L"Not configured yet. Run the configuration guide to match your TVs to their displays.");
+			StatusText().Text(L"尚未配置。请运行配置向导将电视与显示器匹配。");
 		else
-			StatusText().Text(hstring(std::to_wstring(matched) + L" of " + std::to_wstring(devices.size()) + (devices.size() == 1 ? L" TV is" : L" TVs are") + L" matched to a display."));
+			StatusText().Text(hstring(L"已将 " + std::to_wstring(matched) + L" / " + std::to_wstring(devices.size()) + L" 台电视匹配到显示器。"));
 
 		bool matched_any = matched > 0;
 		TopologySwitch().IsEnabled(matched_any);
@@ -99,22 +99,22 @@ namespace winrt::LGTVCompanionUI::implementation
 		switch (phase)
 		{
 		case Phase::Introduction:
-			GuideTitle().Text(L"Before you start");
+			GuideTitle().Text(L"开始之前");
 			GuideText().Text(
-				L"1.  Turn on all your LG TVs (2022 or later models, such as C2 or G2) and make sure each one shows a picture from this PC. \"Always Ready\" must be turned on in each TV's settings.\n\n"
-				L"2.  With more than one TV, set Windows to extend the desktop, not duplicate it: you should be able to move the mouse pointer from one TV to the next.\n\n"
-				L"3.  Click Start. If the TVs can't be matched automatically, you match each display yourself; this window then moves to each display in turn.");
-			GuideNextButton().Content(box_value(L"Start"));
+				L"1.  开启所有 LG 电视（2022 年及更新机型，如 C2、G2），并确保每台电视都在显示此电脑的画面。每台电视设置中都必须开启“随时就绪 (Always Ready)”。\n\n"
+				L"2.  有多台电视时，请将 Windows 显示模式设为“扩展”（而非“复制”），确保鼠标可以顺畅移过每块屏幕。\n\n"
+				L"3.  点击“开始”。如果无法自动匹配，请逐一手动选择；此窗口会依次移动到各个显示器上。");
+			GuideNextButton().Content(box_value(L"开始"));
 			break;
 		case Phase::Matching:
-			GuideTitle().Text(hstring(L"Display " + std::to_wstring(display_index_ + 1) + L" of " + std::to_wstring(displays_.size())));
-			GuideText().Text(L"Choose the TV that shows this window, then click Next.");
-			GuideNextButton().Content(box_value(L"Next"));
+			GuideTitle().Text(hstring(L"显示器 " + std::to_wstring(display_index_ + 1) + L" / " + std::to_wstring(displays_.size())));
+			GuideText().Text(L"请选择当前显示此窗口的电视，然后点击“下一步”。");
+			GuideNextButton().Content(box_value(L"下一步"));
 			break;
 		case Phase::Finish:
-			GuideTitle().Text(L"All displays matched");
-			GuideText().Text(L"Click Finish to use these matches, or Cancel to keep the previous ones.");
-			GuideNextButton().Content(box_value(L"Finish"));
+			GuideTitle().Text(L"所有显示器已匹配完成");
+			GuideText().Text(L"点击“完成”以使用这些匹配结果，或点击“取消”保留原有设置。");
+			GuideNextButton().Content(box_value(L"完成"));
 			break;
 		default:
 			break;
@@ -125,15 +125,15 @@ namespace winrt::LGTVCompanionUI::implementation
 	void TopologyPage::UpdateGuideCrumbs()
 	{
 		auto steps = single_threaded_vector<IInspectable>();
-		steps.Append(box_value(L"Before you start"));
+		steps.Append(box_value(L"开始之前"));
 		if (phase_ == Phase::Matching || phase_ == Phase::Finish)
 		{
 			size_t shown = phase_ == Phase::Finish ? displays_.size() : display_index_ + 1;
 			for (size_t i = 0; i < shown && i < displays_.size(); i++)
-				steps.Append(box_value(hstring(L"Display " + std::to_wstring(i + 1))));
+				steps.Append(box_value(hstring(L"显示器 " + std::to_wstring(i + 1))));
 		}
 		if (phase_ == Phase::Finish)
-			steps.Append(box_value(L"Finish"));
+			steps.Append(box_value(L"完成"));
 		GuideCrumbs().ItemsSource(steps);
 	}
 	void TopologyPage::OnGuideCrumbClicked(BreadcrumbBar const&, BreadcrumbBarItemClickedEventArgs const& args)
@@ -175,7 +175,7 @@ namespace winrt::LGTVCompanionUI::implementation
 	{
 		auto strong = get_strong();
 		if (!StartGuide())
-			co_await dialogs::MessageAsync(XamlRoot(), L"No devices", L"Add your TVs on the Devices page before you run the configuration guide.");
+			co_await dialogs::MessageAsync(XamlRoot(), L"暂无设备", L"请先在“设备”页面添加电视，然后再运行配置向导。");
 	}
 
 	fire_and_forget TopologyPage::OnGuideNextClick(IInspectable const&, RoutedEventArgs const&)
@@ -192,12 +192,12 @@ namespace winrt::LGTVCompanionUI::implementation
 			display_index_ = 0;
 			if (displays_.empty())
 			{
-				co_await dialogs::MessageAsync(XamlRoot(), L"No LG TVs found",
-					L"Make sure all your LG TVs are turned on, connected to this PC and enabled in Windows. With more than one display, Windows must extend the desktop, not duplicate it.");
+				co_await dialogs::MessageAsync(XamlRoot(), L"未找到 LG 电视",
+					L"请确保所有 LG 电视均已开机、连接到此电脑并在 Windows 中已启用。多显示器时请将显示模式设为“扩展”而非“复制”。");
 				co_return;
 			}
 			if (devices.size() == 1 && displays_.size() == 1
-				&& co_await dialogs::ConfirmAsync(XamlRoot(), L"TV matched automatically", L"Your TV was matched to its display automatically.\n\nDo you want to use this match?"))
+				&& co_await dialogs::ConfirmAsync(XamlRoot(), L"已自动匹配电视", L"已自动将你的电视与其显示器配对。\n\n是否使用此匹配结果？"))
 			{
 				if (devices.size() == 1)
 					devices[0].uniqueDeviceKeyTemporary = displays_[0].device_path;
@@ -249,6 +249,6 @@ namespace winrt::LGTVCompanionUI::implementation
 
 	void TopologyPage::OnHelpClick(IInspectable const& sender, RoutedEventArgs const&)
 	{
-		helpers::ShowHelp(sender, L"Multi-monitor", strings::HelpTopology);
+		helpers::ShowHelp(sender, L"多显示器", strings::HelpTopology);
 	}
 }

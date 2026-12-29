@@ -18,9 +18,9 @@
                     </TransitionCollection>
                 </StackPanel.ChildrenTransitions>
                 <StackPanel Style="{StaticResource PageTitlePanelStyle}">
-                    <TextBlock Text="Scripting &amp; API" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="脚本与 API" Style="{StaticResource PageTitleTextStyle}" />
                 </StackPanel>
-                <TextBlock Text="Control the TVs from the command line, scripts and other applications, and let them react to power events of this PC." Style="{StaticResource PageDescriptionStyle}" />
+                <TextBlock Text="通过命令行、脚本或其他应用控制电视，并让它们响应此电脑的电源事件。" Style="{StaticResource PageDescriptionStyle}" />
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -29,11 +29,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Send events to external scripts or applications" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="向外部脚本或应用发送事件" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="Scripts and other applications are notified of power events through a named pipe, and can send commands to the devices." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="api" Click="OnHelpClick" AutomationProperties.Name="Learn more about Scripting &amp; API" /></InlineUIContainer>
+                                        <Run Text="脚本和其他应用可通过命名管道接收电源事件通知，并向设备发送控制命令。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Tag="api" Click="OnHelpClick" AutomationProperties.Name="了解更多关于脚本与 API 的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                             </StackPanel>
@@ -41,7 +41,7 @@
                         </Grid>
                     </StackPanel>
                 </Border>
-                <TextBlock Text="Resources" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock Text="资源" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -50,10 +50,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Command line" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="LGTV Companion.exe and LGTVcli.exe accept commands to control the devices" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="命令行" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="LGTV Companion.exe 和 LGTVcli.exe 支持通过命令行控制设备" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <HyperlinkButton Grid.Column="1" Content="Documentation" NavigateUri="https://github.com/JPersson77/LGTVCompanion/blob/master/Docs/Commandline.md" VerticalAlignment="Center" />
+                            <HyperlinkButton Grid.Column="1" Content="文档" NavigateUri="https://github.com/JPersson77/LGTVCompanion/blob/master/Docs/Commandline.md" VerticalAlignment="Center" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource RowStyle}">
@@ -62,8 +62,8 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="External API" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="Example scripts and discussion are in the #external-api channel" Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="外部 API" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="示例脚本与讨论位于 #external-api 频道" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
                             <HyperlinkButton Grid.Column="1" Content="Discord" Click="OnDiscordClick" VerticalAlignment="Center" />
                         </Grid>

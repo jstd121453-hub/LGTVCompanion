@@ -18,9 +18,9 @@
                     </TransitionCollection>
                 </StackPanel.ChildrenTransitions>
                 <StackPanel Style="{StaticResource PageTitlePanelStyle}">
-                    <TextBlock Text="Multi-monitor" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="多显示器" Style="{StaticResource PageTitleTextStyle}" />
                 </StackPanel>
-                <TextBlock Text="For PCs with more than one display: each TV powers on and off when you enable or disable its display in Windows." Style="{StaticResource PageDescriptionStyle}" />
+                <TextBlock Text="适用于多显示器电脑：当你在 Windows 中启用或禁用对应显示器时，每台电视会随之自动开关机。" Style="{StaticResource PageDescriptionStyle}" />
 
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
@@ -30,18 +30,18 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Power TVs with their displays in Windows" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="随 Windows 显示器状态联动电视开关机" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                 <RichTextBlock Style="{StaticResource RowDescriptionRichStyle}">
                                     <Paragraph>
-                                        <Run Text="A TV powers off when its display is disabled in Windows, and on when it is enabled again. Needs a 2022 or later model with &quot;Always Ready&quot; turned on." />
-                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Click="OnHelpClick" AutomationProperties.Name="Learn more about Multi-monitor" /></InlineUIContainer>
+                                        <Run Text="在 Windows 中禁用对应显示器时关闭电视，重新启用时开启电视。需要 2022 年及更新机型并开启“随时就绪 (Always Ready)”。" />
+                                        <InlineUIContainer><HyperlinkButton Style="{StaticResource LearnMoreButtonStyle}" Click="OnHelpClick" AutomationProperties.Name="了解更多关于多显示器的信息" /></InlineUIContainer>
                                     </Paragraph>
                                 </RichTextBlock>
                                 <TextBlock x:Name="TopologyHint" Visibility="Collapsed" Margin="0,4,0,0"
-                                           Text="To turn this on, first match your TVs to their displays with the configuration guide below."
+                                           Text="要开启此功能，请先使用下方的配置向导将电视与显示器进行匹配。"
                                            Style="{StaticResource RowDescriptionStyle}" FontStyle="Italic" />
                             </StackPanel>
-                            <ToggleSwitch x:Name="TopologySwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnTopologyToggled" AutomationProperties.Name="Power TVs with their displays in Windows" />
+                            <ToggleSwitch x:Name="TopologySwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnTopologyToggled" AutomationProperties.Name="随 Windows 显示器状态联动电视开关机" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Style="{StaticResource SubRowStyle}">
@@ -50,15 +50,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Apply the display configuration at the sign-in screen" Style="{StaticResource RowTitleStyle}" />
-                                <TextBlock Text="As soon as Windows starts, turn each TV on or off to match the last known display configuration, instead of waiting until you sign in." Style="{StaticResource RowDescriptionStyle}" />
+                                <TextBlock Text="在登录界面应用显示器配置" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="Windows 启动后立即按上次已知的显示器配置开关各电视，而无需等到登录之后。" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <ToggleSwitch x:Name="LogonSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="Apply the display configuration at the sign-in screen" />
+                            <ToggleSwitch x:Name="LogonSwitch" Grid.Column="1" Style="{StaticResource RowToggleStyle}" Toggled="OnToggled" AutomationProperties.Name="在登录界面应用显示器配置" />
                         </Grid>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Displays" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock Text="显示器" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
                         <Grid Style="{StaticResource RowStyle}">
@@ -67,10 +67,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Match your TVs to the displays of this PC" Style="{StaticResource RowTitleStyle}" />
+                                <TextBlock Text="将电视与此电脑的显示器匹配" Style="{StaticResource RowTitleStyle}" />
                                 <TextBlock x:Name="StatusText" Style="{StaticResource RowDescriptionStyle}" />
                             </StackPanel>
-                            <HyperlinkButton x:Name="GuideStartButton" Grid.Column="1" Content="Configuration guide" VerticalAlignment="Center" Click="OnGuideStartClick" />
+                            <HyperlinkButton x:Name="GuideStartButton" Grid.Column="1" Content="配置向导" VerticalAlignment="Center" Click="OnGuideStartClick" />
                         </Grid>
 
                         <!-- The guide -->
@@ -81,10 +81,10 @@
                                 <BreadcrumbBar x:Name="GuideCrumbs" ItemClicked="OnGuideCrumbClicked" />
                                 <TextBlock x:Name="GuideTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock x:Name="GuideText" Style="{StaticResource RowTitleStyle}" />
-                                <ComboBox x:Name="GuideCombo" Header="This window is now on" MinWidth="320" Visibility="Collapsed" />
+                                <ComboBox x:Name="GuideCombo" Header="此窗口当前位于" MinWidth="320" Visibility="Collapsed" />
                                 <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                                    <Button Content="Cancel" Click="OnGuideCancelClick" />
-                                    <Button x:Name="GuideNextButton" Content="Start" Style="{StaticResource AccentButtonStyle}" Click="OnGuideNextClick" />
+                                    <Button Content="取消" Click="OnGuideCancelClick" />
+                                    <Button x:Name="GuideNextButton" Content="开始" Style="{StaticResource AccentButtonStyle}" Click="OnGuideNextClick" />
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>

@@ -18,10 +18,10 @@ namespace dialogs
 
 	winrt::Windows::Foundation::IAsyncAction MessageAsync(winrt::Microsoft::UI::Xaml::XamlRoot root, winrt::hstring title, winrt::hstring text);
 	winrt::Windows::Foundation::IAsyncOperation<bool> ConfirmAsync(winrt::Microsoft::UI::Xaml::XamlRoot root, winrt::hstring title, winrt::hstring text,
-		winrt::hstring yes = L"Yes", winrt::hstring no = L"No");
+		winrt::hstring yes = L"是", winrt::hstring no = L"否");
 	// Three choices; returns 0 = first, 1 = second, 2 = cancel
 	winrt::Windows::Foundation::IAsyncOperation<int32_t> ChooseAsync(winrt::Microsoft::UI::Xaml::XamlRoot root, winrt::hstring title, winrt::hstring text,
-		winrt::hstring first, winrt::hstring second, winrt::hstring cancel = L"Cancel");
+		winrt::hstring first, winrt::hstring second, winrt::hstring cancel = L"取消");
 
 	// Enabling some options needs every device to be paired again when the configuration comes from an old version.
 	// Returns true when the option can be enabled.
